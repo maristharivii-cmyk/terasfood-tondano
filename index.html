@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
+      --coffee-950: #1E110A;
       --coffee-900: #2C1A10;
       --coffee-800: #4A2C1A;
       --coffee-700: #6B3F24;
@@ -17,6 +18,7 @@
       --coffee-100: #F4E9DE;
       --coffee-50: #FBF7F2;
       --amber-500: #D9822B;
+      --amber-600: #B96818;
       --amber-100: #FEF3E2;
       --green-600: #1E7E4A;
       --green-100: #E5F6EC;
@@ -25,14 +27,15 @@
       --blue-600: #2563EB;
       --blue-100: #EBF3FF;
       --gray-900: #1F1B18;
+      --gray-700: #4A413B;
       --gray-600: #6E6259;
       --gray-400: #A3988F;
       --gray-200: #E8DFD6;
       --gray-100: #F4EFEA;
       --white: #FFFFFF;
       --shadow-sm: 0 2px 8px rgba(44, 26, 16, 0.06);
-      --shadow-md: 0 8px 24px rgba(44, 26, 16, 0.10);
-      --shadow-lg: 0 24px 60px rgba(44, 26, 16, 0.22);
+      --shadow-md: 0 10px 28px rgba(44, 26, 16, 0.10);
+      --shadow-lg: 0 24px 60px rgba(44, 26, 16, 0.18);
       --radius-sm: 10px;
       --radius-md: 14px;
       --radius-lg: 20px;
@@ -41,255 +44,211 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: linear-gradient(135deg, #EFE5DA 0%, #F9F4EE 50%, #E7D8C9 100%);
+      background: linear-gradient(145deg, #F3EAE0 0%, #FBF7F2 55%, #EDE0D2 100%);
       color: var(--gray-900);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
     }
 
-    /* ===== PRESENTATION TOOLBAR ===== */
-    .top-toolbar {
-      background: var(--coffee-900);
-      color: var(--white);
-      padding: 10px 18px;
+    /* ===== LOGIN GATEWAY SCREEN ===== */
+    .login-stage {
+      flex: 1;
       display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: var(--shadow-lg);
+    }
+    .login-brand {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      border-radius: 20px;
+      margin: 0 auto 12px;
+      background: linear-gradient(135deg, var(--coffee-700), var(--coffee-900));
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 32px;
+      box-shadow: 0 10px 24px rgba(74, 44, 26, 0.25);
+    }
+    .login-brand h1 {
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--coffee-900);
+      letter-spacing: -0.4px;
+    }
+    .login-brand p {
+      font-size: 13px;
+      color: var(--gray-600);
+      margin-top: 3px;
+    }
+    .login-status-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
       flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--coffee-50);
+      color: var(--coffee-800);
+      border: 1px solid var(--gray-200);
+    }
+    .role-selector-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--gray-600);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .role-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--gray-100);
+      padding: 5px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .role-tab {
+      border: none;
+      background: transparent;
+      padding: 11px 10px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray-600);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+    }
+    .role-tab.active {
+      background: var(--white);
+      color: var(--coffee-900);
+      box-shadow: 0 3px 10px rgba(44, 26, 16, 0.10);
+    }
+    .quick-fill-chip {
+      width: 100%;
+      border: 1px dashed var(--coffee-500);
+      background: var(--coffee-50);
+      color: var(--coffee-800);
+      padding: 9px 12px;
+      border-radius: 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      transition: background 0.15s;
+    }
+    .quick-fill-chip:hover { background: var(--coffee-100); }
+    .pw-wrap { position: relative; }
+    .pw-toggle {
+      position: absolute;
+      right: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 15px;
+      color: var(--gray-600);
+      padding: 4px;
+    }
+    .login-footer {
+      text-align: center;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--gray-100);
+      font-size: 11.5px;
+      color: var(--gray-400);
+    }
+
+    /* ===== MAIN APPLICATION SHELL ===== */
+    .app-shell {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: var(--coffee-50);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-md);
+    }
+    .app-shell.customer-shell {
+      max-width: 960px;
+    }
+
+    /* Top App Header */
+    .app-header {
+      background: linear-gradient(135deg, var(--coffee-900), var(--coffee-800));
+      color: #fff;
+      padding: 13px 18px;
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-    }
-    .brand-bar {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-dot {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--amber-500), var(--coffee-600));
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 16px;
-      color: #fff;
-      flex-shrink: 0;
-    }
-    .brand-bar h1 {
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: -0.2px;
-      line-height: 1.2;
-    }
-    .brand-bar span {
-      font-size: 11px;
-      color: #D8C5B4;
-      display: block;
-    }
-
-    .toolbar-controls {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-    .segmented {
-      display: inline-flex;
-      background: rgba(255, 255, 255, 0.12);
-      padding: 3px;
-      border-radius: 10px;
-      gap: 3px;
-    }
-    .segmented button {
-      border: none;
-      background: transparent;
-      color: #E5D7CA;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-      font-family: inherit;
-    }
-    .segmented button.active {
-      background: var(--white);
-      color: var(--coffee-900);
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-    }
-    .tool-btn {
-      border: 1px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.08);
-      color: #fff;
-      padding: 6px 11px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: inherit;
-      transition: background 0.18s;
-    }
-    .tool-btn:hover { background: rgba(255,255,255,0.18); }
-    .tool-btn.connected {
-      border-color: #4ADE80;
-      background: rgba(34, 197, 94, 0.2);
-      color: #BBF7D0;
-    }
-    .sync-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #FBBF24;
-      display: inline-block;
-    }
-    .tool-btn.connected .sync-dot { background: #4ADE80; }
-
-    /* Quick Screen Jump Bar */
-    .quick-nav {
-      background: #3B2315;
-      padding: 8px 18px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      border-top: 1px solid rgba(255,255,255,0.08);
-      scrollbar-width: none;
-    }
-    .quick-nav::-webkit-scrollbar { display: none; }
-    .quick-nav-label {
-      font-size: 11px;
-      font-weight: 700;
-      color: #CDB7A4;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-right: 4px;
-      white-space: nowrap;
-    }
-    .quick-pill {
-      border: 1px solid rgba(255,255,255,0.16);
-      background: transparent;
-      color: #EBDED2;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11.5px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      font-family: inherit;
-      transition: all 0.15s;
-    }
-    .quick-pill:hover { background: rgba(255,255,255,0.12); }
-    .quick-pill.active {
-      background: var(--amber-500);
-      border-color: var(--amber-500);
-      color: #fff;
-    }
-
-    /* ===== STAGE / VIEWPORT ===== */
-    .stage {
-      flex: 1;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      padding: 24px 16px 40px;
-    }
-
-    /* Mobile Frame Mode */
-    .device-shell {
-      width: 396px;
-      max-width: 100%;
-      background: #1C1613;
-      border-radius: 42px;
-      padding: 12px;
-      box-shadow: var(--shadow-lg), inset 0 0 0 2px rgba(255,255,255,0.12);
-      transition: all 0.25s ease;
-    }
-    .device-screen {
-      background: var(--coffee-50);
-      border-radius: 32px;
-      overflow: hidden;
-      height: 760px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-    }
-    .android-statusbar {
-      background: var(--coffee-800);
-      color: #fff;
-      padding: 8px 18px 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 600;
-      flex-shrink: 0;
-    }
-    .android-statusbar.light {
-      background: var(--coffee-50);
-      color: var(--coffee-900);
-    }
-    .status-icons { display: flex; align-items: center; gap: 6px; font-size: 11px; }
-
-    /* Desktop Web Mode */
-    body.desktop-mode .stage { padding: 22px 24px 40px; }
-    body.desktop-mode .device-shell {
-      width: 1040px;
-      border-radius: 20px;
-      padding: 0;
-      background: transparent;
-      box-shadow: var(--shadow-md);
-    }
-    body.desktop-mode .device-screen {
-      border-radius: 20px;
-      height: auto;
-      min-height: 720px;
-      border: 1px solid var(--gray-200);
-    }
-    body.desktop-mode .android-statusbar { display: none; }
-
-    /* Auto-fullscreen on actual small mobile screens */
-    @media (max-width: 520px) {
-      .stage { padding: 0; }
-      .device-shell {
-        width: 100%;
-        border-radius: 0;
-        padding: 0;
-        background: transparent;
-        box-shadow: none;
-      }
-      .device-screen {
-        border-radius: 0;
-        height: calc(100vh - 102px);
-        min-height: 580px;
-      }
-      .android-statusbar { display: none; }
-      .hide-xs { display: none !important; }
-    }
-
-    /* ===== APP INTERNAL LAYOUT ===== */
-    .app-header {
-      background: var(--coffee-800);
-      color: #fff;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-shrink: 0;
+      z-index: 90;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.15);
     }
     .app-header-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
+    }
+    .app-header h2 {
+      font-size: 16px;
+      font-weight: 800;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: #DFCBB9;
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
     .back-btn {
       width: 34px;
@@ -306,32 +265,33 @@
       transition: background 0.15s;
     }
     .back-btn:hover { background: rgba(255,255,255,0.24); }
-    .app-header h2 {
-      font-size: 16px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .header-action-btn {
+    .header-btn {
       position: relative;
-      border: none;
-      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.12);
       color: #fff;
-      padding: 7px 10px;
+      padding: 7px 11px;
       border-radius: 10px;
       cursor: pointer;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
       gap: 5px;
       font-family: inherit;
+      transition: background 0.15s;
     }
+    .header-btn:hover { background: rgba(255,255,255,0.22); }
+    .header-btn.logout-btn {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(248, 113, 113, 0.35);
+      color: #FECACA;
+    }
+    .header-btn.logout-btn:hover { background: rgba(239, 68, 68, 0.35); }
     .badge-count {
       position: absolute;
-      top: -5px;
-      right: -5px;
+      top: -6px;
+      right: -6px;
       background: var(--amber-500);
       color: #fff;
       font-size: 10px;
@@ -347,22 +307,29 @@
 
     .app-body {
       flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      scrollbar-width: thin;
-      scrollbar-color: #D5C4B5 transparent;
+      padding: 18px 16px 88px;
     }
-    body.desktop-mode .app-body { padding: 24px 28px; }
+    @media (min-width: 768px) {
+      .app-body { padding: 24px 28px 92px; }
+    }
 
-    /* Bottom Navigation */
+    /* Sticky Bottom Navigation */
     .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1120px;
       background: var(--white);
       border-top: 1px solid var(--gray-200);
       display: flex;
       justify-content: space-around;
       padding: 8px 6px 10px;
-      flex-shrink: 0;
+      z-index: 85;
+      box-shadow: 0 -4px 16px rgba(44, 26, 16, 0.06);
     }
+    .customer-shell .bottom-nav { max-width: 960px; }
     .nav-item {
       border: none;
       background: transparent;
@@ -372,21 +339,21 @@
       align-items: center;
       gap: 3px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 10px;
       font-family: inherit;
       position: relative;
       transition: color 0.15s;
     }
-    .nav-item.active { color: var(--coffee-700); }
+    .nav-item.active { color: var(--coffee-800); }
     .nav-item.active .nav-icon {
       background: var(--coffee-100);
       color: var(--coffee-800);
     }
     .nav-icon {
-      width: 34px;
+      width: 36px;
       height: 26px;
       border-radius: 8px;
       display: grid;
@@ -396,7 +363,7 @@
     .nav-badge {
       position: absolute;
       top: 0;
-      right: 4px;
+      right: 6px;
       background: var(--red-600);
       color: #fff;
       font-size: 9px;
@@ -414,7 +381,7 @@
       background: var(--white);
       border: 1px solid var(--gray-200);
       border-radius: var(--radius-md);
-      padding: 14px;
+      padding: 15px;
       box-shadow: var(--shadow-sm);
     }
     .btn {
@@ -433,14 +400,19 @@
       transition: transform 0.1s, opacity 0.15s, background 0.15s;
     }
     .btn:active { transform: scale(0.985); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary {
       background: linear-gradient(135deg, var(--coffee-700), var(--coffee-800));
       color: #fff;
-      box-shadow: 0 4px 12px rgba(74, 44, 26, 0.25);
+      box-shadow: 0 4px 14px rgba(74, 44, 26, 0.24);
     }
     .btn-primary:hover { opacity: 0.94; }
     .btn-amber {
-      background: linear-gradient(135deg, var(--amber-500), #C56F1D);
+      background: linear-gradient(135deg, var(--amber-500), var(--amber-600));
+      color: #fff;
+    }
+    .btn-success {
+      background: var(--green-600);
       color: #fff;
     }
     .btn-outline {
@@ -460,7 +432,7 @@
       border-radius: 9px;
     }
 
-    .form-group { margin-bottom: 12px; }
+    .form-group { margin-bottom: 13px; }
     .form-label {
       display: block;
       font-size: 12px;
@@ -478,10 +450,11 @@
       background: var(--white);
       color: var(--gray-900);
       outline: none;
-      transition: border-color 0.15s;
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
     .form-input:focus, .form-select:focus, .form-textarea:focus {
       border-color: var(--coffee-600);
+      box-shadow: 0 0 0 3px rgba(139, 84, 48, 0.12);
     }
     .form-textarea { resize: vertical; min-height: 76px; }
 
@@ -514,13 +487,14 @@
       border: 1px solid var(--gray-200);
       background: var(--white);
       color: var(--gray-600);
-      padding: 7px 13px;
+      padding: 7px 14px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
       font-family: inherit;
+      transition: all 0.15s;
     }
     .tab-pill.active {
       background: var(--coffee-800);
@@ -528,75 +502,12 @@
       color: #fff;
     }
 
-    /* ===== AUTH SCREENS ===== */
-    .auth-wrap {
-      max-width: 400px;
-      margin: 10px auto;
-      padding: 8px 4px;
-    }
-    .auth-logo {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-    .logo-circle {
-      width: 72px;
-      height: 72px;
-      border-radius: 22px;
-      margin: 0 auto 12px;
-      background: linear-gradient(135deg, var(--coffee-700), var(--coffee-900));
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-size: 32px;
-      box-shadow: 0 10px 24px rgba(74, 44, 26, 0.28);
-    }
-    .auth-logo h2 {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--coffee-900);
-      letter-spacing: -0.5px;
-    }
-    .auth-logo p {
-      font-size: 13px;
-      color: var(--gray-600);
-      margin-top: 2px;
-    }
-    .auth-divider {
-      text-align: center;
-      font-size: 12px;
-      color: var(--gray-400);
-      margin: 14px 0;
-      position: relative;
-    }
-    .auth-divider::before, .auth-divider::after {
-      content: '';
-      position: absolute;
-      top: 50%;
-      width: 38%;
-      height: 1px;
-      background: var(--gray-200);
-    }
-    .auth-divider::before { left: 0; }
-    .auth-divider::after { right: 0; }
-    .auth-switch {
-      text-align: center;
-      margin-top: 16px;
-      font-size: 13px;
-      color: var(--gray-600);
-    }
-    .auth-switch a {
-      color: var(--coffee-700);
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-    }
-
     /* ===== HERO & HOME ===== */
     .hero-card {
       background: linear-gradient(135deg, var(--coffee-800) 0%, var(--coffee-600) 100%);
       color: #fff;
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 20px;
       margin-bottom: 16px;
       position: relative;
       overflow: hidden;
@@ -604,22 +515,14 @@
     .hero-card::after {
       content: '☕';
       position: absolute;
-      right: -8px;
-      bottom: -18px;
-      font-size: 86px;
+      right: 8px;
+      bottom: -16px;
+      font-size: 92px;
       opacity: 0.12;
       pointer-events: none;
     }
-    .hero-greeting {
-      font-size: 12px;
-      color: #EAD8C8;
-      margin-bottom: 3px;
-    }
-    .hero-name {
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 10px;
-    }
+    .hero-greeting { font-size: 12.5px; color: #EAD8C8; margin-bottom: 2px; }
+    .hero-name { font-size: 21px; font-weight: 800; margin-bottom: 10px; }
     .store-pill {
       display: inline-flex;
       align-items: center;
@@ -629,9 +532,11 @@
       border-radius: 999px;
       font-size: 11.5px;
       font-weight: 600;
+      margin-right: 6px;
+      margin-top: 4px;
     }
-    .dot-open { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; }
-    .dot-closed { width: 8px; height: 8px; border-radius: 50%; background: #F87171; }
+    .dot-open { width: 8px; height: 8px; border-radius: 50%; background: #4ADE80; display: inline-block; }
+    .dot-closed { width: 8px; height: 8px; border-radius: 50%; background: #F87171; display: inline-block; }
 
     .section-head {
       display: flex;
@@ -639,13 +544,9 @@
       align-items: center;
       margin: 14px 0 10px;
     }
-    .section-head h3 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--coffee-900);
-    }
+    .section-head h3 { font-size: 15.5px; font-weight: 800; color: var(--coffee-900); }
     .section-link {
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 700;
       color: var(--coffee-700);
       background: none;
@@ -658,11 +559,10 @@
     .menu-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 11px;
+      gap: 12px;
     }
-    body.desktop-mode .menu-grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
+    @media (min-width: 720px) {
+      .menu-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; }
     }
     .menu-card {
       background: var(--white);
@@ -679,11 +579,11 @@
       box-shadow: var(--shadow-md);
     }
     .menu-thumb {
-      height: 100px;
+      height: 108px;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 42px;
+      font-size: 44px;
       position: relative;
     }
     .menu-cat-tag {
@@ -698,33 +598,19 @@
       border-radius: 999px;
     }
     .menu-info {
-      padding: 10px 11px 11px;
+      padding: 11px 12px 12px;
       display: flex;
       flex-direction: column;
       flex: 1;
       justify-content: space-between;
       gap: 8px;
     }
-    .menu-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--gray-900);
-      line-height: 1.3;
-    }
-    .menu-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 6px;
-    }
-    .menu-price {
-      font-size: 13px;
-      font-weight: 800;
-      color: var(--coffee-700);
-    }
+    .menu-title { font-size: 13.5px; font-weight: 700; color: var(--gray-900); line-height: 1.3; }
+    .menu-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .menu-price { font-size: 13.5px; font-weight: 800; color: var(--coffee-700); }
     .add-circle {
-      width: 30px;
-      height: 30px;
+      width: 31px;
+      height: 31px;
       border-radius: 9px;
       border: none;
       background: var(--coffee-800);
@@ -740,20 +626,18 @@
 
     /* Menu Row (List View) */
     .menu-list {
-      display: flex;
-      flex-direction: column;
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 10px;
     }
-    body.desktop-mode .menu-list {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+    @media (min-width: 720px) {
+      .menu-list { grid-template-columns: repeat(2, 1fr); gap: 14px; }
     }
     .menu-row {
       background: var(--white);
       border: 1px solid var(--gray-200);
       border-radius: var(--radius-md);
-      padding: 10px;
+      padding: 11px;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -782,10 +666,7 @@
     }
 
     /* Search box */
-    .search-box {
-      position: relative;
-      margin-bottom: 12px;
-    }
+    .search-box { position: relative; margin-bottom: 12px; }
     .search-box input {
       width: 100%;
       padding: 11px 14px 11px 38px;
@@ -828,14 +709,9 @@
       cursor: pointer;
       box-shadow: 0 1px 3px rgba(0,0,0,0.08);
     }
-    .qty-val {
-      min-width: 22px;
-      text-align: center;
-      font-size: 13.5px;
-      font-weight: 800;
-    }
+    .qty-val { min-width: 22px; text-align: center; font-size: 13.5px; font-weight: 800; }
 
-    /* Option cards (Checkout & Status) */
+    /* Option cards */
     .option-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -913,16 +789,18 @@
       gap: 10px;
       margin-bottom: 16px;
     }
-    body.desktop-mode .stats-grid { grid-template-columns: repeat(4, 1fr); }
+    @media (min-width: 720px) {
+      .stats-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
     .stat-card {
       background: var(--white);
       border: 1px solid var(--gray-200);
       border-radius: var(--radius-md);
-      padding: 13px;
+      padding: 14px;
       box-shadow: var(--shadow-sm);
     }
     .stat-label { font-size: 11.5px; font-weight: 600; color: var(--gray-600); margin-bottom: 5px; }
-    .stat-val { font-size: 20px; font-weight: 800; color: var(--coffee-900); }
+    .stat-val { font-size: 21px; font-weight: 800; color: var(--coffee-900); }
     .stat-sub { font-size: 11px; color: var(--green-600); font-weight: 600; margin-top: 3px; }
 
     /* Bar Chart */
@@ -946,7 +824,7 @@
     }
     .chart-bar-wrap {
       width: 100%;
-      max-width: 36px;
+      max-width: 38px;
       flex: 1;
       display: flex;
       align-items: flex-end;
@@ -956,10 +834,8 @@
       border-radius: 7px 7px 3px 3px;
       background: linear-gradient(180deg, var(--amber-500), var(--coffee-700));
       transition: height 0.35s ease;
-      position: relative;
       min-height: 6px;
     }
-    .chart-bar:hover { opacity: 0.85; }
     .chart-lbl { font-size: 10.5px; font-weight: 600; color: var(--gray-600); }
     .chart-val { font-size: 9.5px; font-weight: 700; color: var(--coffee-800); }
 
@@ -1007,7 +883,7 @@
       width: 100%;
       background: transparent;
       border: none;
-      padding: 13px 14px;
+      padding: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1016,14 +892,14 @@
       text-align: left;
     }
     .setting-head-left { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 13.5px; color: var(--gray-900); }
-    .setting-panel { padding: 0 14px 14px; border-top: 1px solid var(--gray-100); padding-top: 12px; }
+    .setting-panel { padding: 12px 14px 14px; border-top: 1px solid var(--gray-100); }
 
     /* Order Card */
     .order-card {
       background: var(--white);
       border: 1px solid var(--gray-200);
       border-radius: var(--radius-md);
-      padding: 13px;
+      padding: 14px;
       margin-bottom: 10px;
       cursor: pointer;
       transition: box-shadow 0.15s, border-color 0.15s;
@@ -1033,11 +909,13 @@
     /* Toast Notification */
     .toast-wrap {
       position: fixed;
-      bottom: 22px;
+      top: 72px;
       left: 50%;
       transform: translateX(-50%);
       z-index: 999;
       pointer-events: none;
+      width: max-content;
+      max-width: 92vw;
     }
     .toast {
       background: var(--coffee-900);
@@ -1048,12 +926,12 @@
       font-weight: 600;
       box-shadow: 0 10px 26px rgba(0,0,0,0.28);
       opacity: 0;
-      transform: translateY(14px);
+      transform: translateY(-10px);
       transition: all 0.25s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
-    /* Modal */
+    /* Modal & Print Receipt */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1092,8 +970,6 @@
       font-size: 16px;
       font-weight: 700;
     }
-
-    /* Receipt Styling */
     .receipt {
       font-family: 'Courier New', Courier, monospace;
       background: #FFFDF9;
@@ -1123,53 +999,20 @@
     .text-muted { color: var(--gray-600); font-size: 12.5px; }
     .text-bold { font-weight: 700; }
     .price-lg { font-size: 18px; font-weight: 800; color: var(--coffee-800); }
+
+    @media print {
+      body * { visibility: hidden; }
+      #receiptModal, #receiptModal * { visibility: visible; }
+      #receiptModal { position: absolute; inset: 0; background: #fff; }
+      #receiptModal .modal-box { box-shadow: none; max-width: 100%; }
+      #receiptModal .no-print { display: none !important; }
+    }
   </style>
 </head>
 <body>
 
-  <!-- ===== PRESENTATION TOP TOOLBAR ===== -->
-  <header class="top-toolbar">
-    <div class="brand-bar">
-      <div class="brand-dot">☕</div>
-      <div>
-        <h1>TerasFood Prototype</h1>
-        <span>Rumah Kopi Teras Tondano • Web App Interaktif</span>
-      </div>
-    </div>
-
-    <div class="toolbar-controls">
-      <div class="segmented" aria-label="Pilih Modul">
-        <button id="btnRoleCustomer" class="active" onclick="switchRole('customer')">👤 Pelanggan</button>
-        <button id="btnRoleAdmin" onclick="switchRole('admin')">🛡️ Admin</button>
-      </div>
-
-      <div class="segmented hide-xs" aria-label="Pilih Tampilan">
-        <button id="btnViewMobile" class="active" onclick="switchView('mobile')">📱 Mobile</button>
-        <button id="btnViewDesktop" onclick="switchView('desktop')">💻 Desktop</button>
-      </div>
-
-      <button id="btnFirebaseSync" class="tool-btn" onclick="openFirebaseModal()" title="Hubungkan Firebase untuk sinkronisasi antar perangkat">
-        <span class="sync-dot"></span>
-        <span id="syncLabel">Local Sync</span>
-      </button>
-
-      <button class="tool-btn" onclick="resetDemoData()" title="Kembalikan data contoh awal">
-        ↺ Reset Demo
-      </button>
-    </div>
-  </header>
-
-  <!-- QUICK SCREEN JUMP BAR -->
-  <nav class="quick-nav" id="quickNav"></nav>
-
-  <!-- ===== MAIN APP STAGE ===== -->
-  <main class="stage">
-    <div class="device-shell">
-      <div class="device-screen" id="appRoot">
-        <!-- Rendered dynamically by JS -->
-      </div>
-    </div>
-  </main>
+  <!-- ===== DYNAMIC ROOT ===== -->
+  <div id="appRoot"></div>
 
   <!-- ===== TOAST ===== -->
   <div class="toast-wrap">
@@ -1179,69 +1022,38 @@
   <!-- ===== RECEIPT MODAL ===== -->
   <div class="modal-backdrop" id="receiptModal" onclick="if(event.target===this) closeModal('receiptModal')">
     <div class="modal-box">
-      <div class="modal-head">
-        <h3>Struk Pesanan</h3>
+      <div class="modal-head no-print">
+        <h3>Struk Pesanan Digital</h3>
         <button class="close-x" onclick="closeModal('receiptModal')">×</button>
       </div>
       <div id="receiptContent"></div>
-      <div class="flex-gap mt-12">
+      <div class="flex-gap mt-12 no-print">
         <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
         <button class="btn btn-outline" onclick="closeModal('receiptModal')">Tutup</button>
       </div>
     </div>
   </div>
 
-  <!-- ===== FIREBASE CLOUD SYNC MODAL ===== -->
-  <div class="modal-backdrop" id="firebaseModal" onclick="if(event.target===this) closeModal('firebaseModal')">
-    <div class="modal-box">
-      <div class="modal-head">
-        <h3>☁️ Sinkronisasi Cloud (Firebase)</h3>
-        <button class="close-x" onclick="closeModal('firebaseModal')">×</button>
-      </div>
-      <p class="text-muted mb-12">
-        Secara default, aplikasi tersinkronisasi instan lewat <strong>LocalStorage</strong> di browser yang sama.
-        Untuk presentasi agar pesanan dari <strong>HP audiens langsung masuk ke laptop Admin</strong>, tempelkan URL Firebase Realtime Database Anda di bawah ini.
-      </p>
-      <div class="form-group">
-        <label class="form-label">URL Firebase Realtime Database</label>
-        <input id="firebaseUrlInput" class="form-input" placeholder="https://terasfood-demo-default-rtdb.asia-southeast1.firebasedatabase.app" />
-      </div>
-      <div class="card mb-12" style="background: var(--coffee-50); font-size: 12px; color: var(--coffee-900); line-height: 1.5;">
-        <strong>Cara cepat membuat (Gratis, ±2 menit):</strong><br/>
-        1. Buka <strong>console.firebase.google.com</strong> → Buat Proyek.<br/>
-        2. Pilih <strong>Build → Realtime Database → Create Database</strong>.<br/>
-        3. Pilih <strong>Start in test mode</strong> lalu salin URL database-nya.<br/>
-        4. Tempel URL di sini (bisa juga lewat link: <code>?fb=URL_DATABASE</code> agar audiens otomatis terhubung!).
-      </div>
-      <div class="flex-gap">
-        <button class="btn btn-primary" onclick="saveFirebaseConfig()">Hubungkan Cloud</button>
-        <button class="btn btn-outline" onclick="disconnectFirebase()">Mode Lokal</button>
-      </div>
-      <div id="shareLinkBox" class="mt-12" style="display:none;">
-        <label class="form-label">Link Presentasi (Otomatis Terhubung Cloud)</label>
-        <div class="flex-gap">
-          <input id="shareLinkInput" class="form-input" readonly style="font-size:11.5px;" />
-          <button class="btn btn-amber btn-sm" onclick="copyShareLink()">Salin</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
 <script>
 /* =========================================================
-   TERASFOOD — RUMAH KOPI TERAS TONDANO
-   Complete Interactive Prototype (Customer + Admin)
-   Sync: LocalStorage + Optional Firebase Realtime Database
+   TERASFOOD — RUMAH KOPI TERAS TONDANO (FINAL PRODUCTION)
+   - Mandatory Login Gateway ("Masuk Sebagai": Pelanggan / Admin)
+   - Customer Login: Nama Lengkap & Email -> Direct Order Flow
+   - Admin Login: Username & Password -> Full Store Management
+   - Real-Time Sync: Google Firebase Realtime Database + LocalStorage
    ========================================================= */
 
-const STORAGE_KEY = 'terasfood_tondano_state_v2';
-const FB_URL_KEY  = 'terasfood_tondano_fb_url';
+const STORAGE_KEY      = 'terasfood_prod_state_v3';
+const SESSION_KEY      = 'terasfood_prod_session_v3';
+const LAST_CUST_KEY    = 'terasfood_prod_last_cust_v3';
+const FB_URL_KEY       = 'terasfood_prod_fb_url_v3';
+const DEFAULT_FB_URL   = 'https://rein-f2768-default-rtdb.asia-southeast1.firebasedatabase.app';
 
 function getInitialData() {
   return {
     store: {
       name: 'Rumah Kopi Teras Tondano',
-      tagline: 'TerasFood — Kopi & Kuliner Khas Tondano',
+      tagline: 'Kopi & Kuliner Khas Tondano',
       address: 'Jl. Boulevard Danau Tondano, Minahasa, Sulawesi Utara',
       hours: '08:00 – 22:00 WITA',
       phone: '0812-3456-7890',
@@ -1252,7 +1064,7 @@ function getInitialData() {
         { id: 'M03', name: 'Meja 03 (Indoor AC)', active: true },
         { id: 'M04', name: 'Meja 04 (Indoor AC)', active: true },
         { id: 'M05', name: 'Meja 05 (Gazebo)', active: true },
-        { id: 'M06', name: 'Meja 06 (Gazebo)', active: false }
+        { id: 'M06', name: 'Meja 06 (Gazebo)', active: true }
       ],
       payments: [
         { id: 'qris', name: 'QRIS Teras Tondano', enabled: true },
@@ -1262,13 +1074,10 @@ function getInitialData() {
     },
     adminAccount: {
       name: 'Admin TerasFood',
+      username: 'admin',
+      password: 'admin123',
       email: 'admin@terastondano.com',
       role: 'Owner / Kasir Utama'
-    },
-    customerUser: {
-      name: 'Imelia Supit',
-      email: 'imelia.supit@gmail.com',
-      phone: '0812-3456-7890'
     },
     menus: [
       {
@@ -1372,12 +1181,13 @@ function getInitialData() {
       {
         id: 'TRS001',
         customerName: 'Imelia Supit',
+        customerEmail: 'imelia.supit@gmail.com',
         phone: '0812-3456-7890',
         method: 'Dine In',
         table: 'Meja 01 (Teras Danau)',
         payment: 'QRIS Teras Tondano',
-        status: 'Diproses', // Menunggu | Diproses | Selesai | Dibatalkan
-        dateLabel: '18 Jan 2026, 10:20',
+        status: 'Diproses',
+        dateLabel: '04 Des 2026, 20:15',
         createdAt: Date.now() - 1000 * 60 * 15,
         items: [
           { menuId: 'mn1', name: 'Nasi Goreng Spesial', price: 25000, qty: 1, note: 'Pedas sedang' },
@@ -1388,12 +1198,13 @@ function getInitialData() {
       {
         id: 'TRS002',
         customerName: 'Budi Santoso',
+        customerEmail: 'budi.santoso@gmail.com',
         phone: '0821-8899-1122',
         method: 'Take Away',
         table: '-',
         payment: 'Tunai di Kasir',
         status: 'Menunggu',
-        dateLabel: '18 Jan 2026, 10:28',
+        dateLabel: '04 Des 2026, 20:22',
         createdAt: Date.now() - 1000 * 60 * 6,
         items: [
           { menuId: 'mn1', name: 'Nasi Goreng Spesial', price: 25000, qty: 1, note: '' }
@@ -1403,67 +1214,56 @@ function getInitialData() {
       {
         id: 'TRS003',
         customerName: 'Imelia Supit',
+        customerEmail: 'imelia.supit@gmail.com',
         phone: '0812-3456-7890',
         method: 'Dine In',
         table: 'Meja 03 (Indoor AC)',
         payment: 'QRIS Teras Tondano',
         status: 'Selesai',
-        dateLabel: '17 Jan 2026, 16:40',
+        dateLabel: '03 Des 2026, 16:40',
         createdAt: Date.now() - 1000 * 60 * 60 * 24,
         items: [
           { menuId: 'mn1', name: 'Nasi Goreng Spesial', price: 25000, qty: 1, note: '' }
         ],
         total: 25000
-      },
-      {
-        id: 'TRS004',
-        customerName: 'Imelia Supit',
-        phone: '0812-3456-7890',
-        method: 'Take Away',
-        table: '-',
-        payment: 'Tunai di Kasir',
-        status: 'Dibatalkan',
-        dateLabel: '08 Jan 2026, 11:30',
-        createdAt: Date.now() - 1000 * 60 * 60 * 96,
-        items: [
-          { menuId: 'mn2', name: 'Kopi Susu', price: 18000, qty: 1, note: '' }
-        ],
-        total: 18000
       }
     ],
-    cart: [
-      { menuId: 'mn1', qty: 1, note: '' },
-      { menuId: 'mn2', qty: 1, note: '' }
-    ],
-    orderSeq: 5
+    cart: [],
+    orderSeq: 4
   };
 }
 
-// ===== RUNTIME UI STATE =====
+// ===== RUNTIME STATE =====
 let state = loadState();
+let session = loadSession(); // null (belum login) | { role: 'customer', name, email, phone } | { role: 'admin', name, username }
+
 let ui = {
-  role: 'customer',         // 'customer' | 'admin'
-  view: 'mobile',           // 'mobile' | 'desktop'
-  custScreen: 'home',       // login | register | home | menu | detail | cart | checkout | status | history
-  adminScreen: 'dashboard', // login | dashboard | orders | orderDetail | menus | menuForm | reports | settings
+  loginTab: 'customer',     // 'customer' | 'admin'
+  showAdminPw: false,
+  custScreen: 'home',       // home | menu | detail | cart | checkout | status | history
+  adminScreen: 'dashboard', // dashboard | orders | orderDetail | menus | menuForm | reports | settings
   selectedMenuId: 'mn1',
   detailQty: 1,
   detailNote: '',
   menuSearch: '',
   menuCategory: 'Semua',
   historyTab: 'Semua',
-  activeOrderId: 'TRS001',
+  showAllOrdersInCust: false,
+  activeOrderId: '',
   checkoutMethod: 'Dine In',
   checkoutTable: 'Meja 01 (Teras Danau)',
   checkoutPayment: 'QRIS Teras Tondano',
   adminOrderTab: 'Semua',
+  adminOrderSearch: '',
   adminMenuSearch: '',
   editingMenuId: null,
-  reportPeriod: 'bulan',    // hari | minggu | bulan
-  openSetting: 'info'       // info | tables | payments | account | null
+  reportPeriod: 'hari',
+  openSetting: 'info',
+  soundEnabled: true
 };
 
 let firebaseUrl = '';
+let firebaseConnected = false;
 let firebasePollTimer = null;
 
 // ===== HELPERS =====
@@ -1484,7 +1284,28 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(showToast._t);
-  showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+  showToast._t = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+function playNotificationChime() {
+  if (!ui.soundEnabled) return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [587.33, 880].forEach((freq, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+      gain.gain.setValueAtTime(0.14, now + idx * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.14 + 0.35);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + idx * 0.14);
+      osc.stop(now + idx * 0.14 + 0.36);
+    });
+  } catch (e) {}
 }
 
 function loadState() {
@@ -1492,250 +1313,319 @@ function loadState() {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (parsed && parsed.menus && parsed.orders && parsed.store) return parsed;
+      if (parsed && parsed.menus && parsed.orders && parsed.store) {
+        if (!parsed.adminAccount) parsed.adminAccount = getInitialData().adminAccount;
+        return parsed;
+      }
     }
   } catch (e) {}
   return getInitialData();
 }
 
-function saveState(pushCloud = true) {
+function saveState(pushMeta = true) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {}
-  if (pushCloud && firebaseUrl) {
-    pushToFirebase();
+  if (pushMeta && firebaseUrl) {
+    pushMetaToFirebase();
   }
 }
 
-function resetDemoData() {
-  if (!confirm('Reset semua data pesanan, keranjang, dan menu ke kondisi awal presentasi?')) return;
-  state = getInitialData();
-  ui.activeOrderId = 'TRS001';
-  saveState(true);
-  render();
-  showToast('Data demo berhasil direset ke kondisi awal');
+function loadSession() {
+  try {
+    const raw = sessionStorage.getItem(SESSION_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveSession(sess) {
+  session = sess;
+  try {
+    if (sess) sessionStorage.setItem(SESSION_KEY, JSON.stringify(sess));
+    else sessionStorage.removeItem(SESSION_KEY);
+  } catch (e) {}
+}
+
+function getLastCustomer() {
+  try {
+    const raw = localStorage.getItem(LAST_CUST_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveLastCustomer(cust) {
+  try {
+    localStorage.setItem(LAST_CUST_KEY, JSON.stringify(cust));
+  } catch (e) {}
 }
 
 // Listen cross-tab LocalStorage sync
 window.addEventListener('storage', (e) => {
   if (e.key === STORAGE_KEY && e.newValue) {
     try {
-      state = JSON.parse(e.newValue);
+      const incoming = JSON.parse(e.newValue);
+      const localCart = state.cart;
+      state = incoming;
+      state.cart = localCart;
       render();
     } catch (err) {}
   }
 });
 
-// ===== OPTIONAL FIREBASE REALTIME DATABASE SYNC =====
-function initFirebaseFromUrlOrStorage() {
+// ===== FIREBASE REALTIME DATABASE SYNC (PRODUCTION MULTI-DEVICE) =====
+function initFirebase() {
   const params = new URLSearchParams(window.location.search);
   const fromQuery = params.get('fb');
   const saved = localStorage.getItem(FB_URL_KEY);
-  const url = (fromQuery || saved || '').trim().replace(/\/+$/, '');
+  const url = (fromQuery || saved || DEFAULT_FB_URL).trim().replace(/\/+$/, '');
   if (url && url.startsWith('https://')) {
     firebaseUrl = url;
     localStorage.setItem(FB_URL_KEY, url);
     startFirebaseSync();
   }
-  updateSyncButtonUI();
 }
 
-function updateSyncButtonUI() {
-  const btn = document.getElementById('btnFirebaseSync');
-  const lbl = document.getElementById('syncLabel');
-  if (firebaseUrl) {
-    btn.classList.add('connected');
-    lbl.textContent = 'Cloud Sync Aktif';
-  } else {
-    btn.classList.remove('connected');
-    lbl.textContent = 'Local Sync';
-  }
-}
-
-async function pushToFirebase() {
+async function pushMetaToFirebase() {
   if (!firebaseUrl) return;
   try {
-    // Sync shared business state (orders, menus, store, orderSeq) while keeping local cart private per device
-    const sharedPayload = {
+    const metaPayload = {
       store: state.store,
       menus: state.menus,
-      orders: state.orders,
+      adminAccount: {
+        name: state.adminAccount.name,
+        username: state.adminAccount.username,
+        password: state.adminAccount.password,
+        email: state.adminAccount.email,
+        role: state.adminAccount.role
+      },
       orderSeq: state.orderSeq,
       updatedAt: Date.now()
     };
-    await fetch(firebaseUrl + '/terasfood_shared.json', {
+    const res = await fetch(firebaseUrl + '/terasfood_prod/meta.json', {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(sharedPayload)
+      body: JSON.stringify(metaPayload)
     });
+    firebaseConnected = res.ok;
   } catch (e) {
-    console.warn('Firebase push error:', e);
+    firebaseConnected = false;
+  }
+}
+
+async function pushSingleOrderToFirebase(orderObj) {
+  if (!firebaseUrl) return;
+  try {
+    await fetch(`${firebaseUrl}/terasfood_prod/orders/${encodeURIComponent(orderObj.id)}.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(orderObj)
+    });
+    await fetch(`${firebaseUrl}/terasfood_prod/meta/orderSeq.json`, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state.orderSeq)
+    });
+    firebaseConnected = true;
+  } catch (e) {
+    firebaseConnected = false;
+  }
+}
+
+async function seedInitialDataToFirebase() {
+  if (!firebaseUrl) return;
+  try {
+    const ordersMap = {};
+    state.orders.forEach(o => { ordersMap[o.id] = o; });
+    const fullPayload = {
+      meta: {
+        store: state.store,
+        menus: state.menus,
+        adminAccount: state.adminAccount,
+        orderSeq: state.orderSeq,
+        updatedAt: Date.now()
+      },
+      orders: ordersMap
+    };
+    const res = await fetch(firebaseUrl + '/terasfood_prod.json', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(fullPayload)
+    });
+    firebaseConnected = res.ok;
+  } catch (e) {
+    firebaseConnected = false;
   }
 }
 
 async function pullFromFirebase() {
   if (!firebaseUrl) return;
   try {
-    const res = await fetch(firebaseUrl + '/terasfood_shared.json');
-    if (!res.ok) return;
-    const data = await res.json();
-    if (!data) {
-      await pushToFirebase();
+    const res = await fetch(firebaseUrl + '/terasfood_prod.json');
+    if (!res.ok) {
+      firebaseConnected = false;
       return;
     }
-    const prevOrders = JSON.stringify(state.orders);
-    const prevMenus  = JSON.stringify(state.menus);
-    const prevStore  = JSON.stringify(state.store);
+    firebaseConnected = true;
+    const data = await res.json();
+    if (!data || !data.meta) {
+      await seedInitialDataToFirebase();
+      return;
+    }
 
-    if (Array.isArray(data.orders)) state.orders = data.orders;
-    if (Array.isArray(data.menus))  state.menus = data.menus;
-    if (data.store) state.store = data.store;
-    if (data.orderSeq) state.orderSeq = Math.max(state.orderSeq || 1, data.orderSeq);
+    const prevOrdersJson = JSON.stringify(state.orders);
+    const prevMenusJson  = JSON.stringify(state.menus);
+    const prevStoreJson  = JSON.stringify(state.store);
+    const prevOrderIds   = new Set(state.orders.map(o => o.id));
+
+    if (data.meta.store) state.store = data.meta.store;
+    if (Array.isArray(data.meta.menus)) state.menus = data.meta.menus;
+    if (data.meta.adminAccount) state.adminAccount = { ...state.adminAccount, ...data.meta.adminAccount };
+    if (data.meta.orderSeq) state.orderSeq = Math.max(state.orderSeq || 1, data.meta.orderSeq);
+
+    if (data.orders && typeof data.orders === 'object') {
+      const incomingOrders = Object.values(data.orders)
+        .filter(Boolean)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      state.orders = incomingOrders;
+
+      // Notify Admin if a brand-new order arrived from another device
+      if (session && session.role === 'admin') {
+        const brandNew = incomingOrders.find(o => !prevOrderIds.has(o.id) && o.status === 'Menunggu');
+        if (brandNew) {
+          playNotificationChime();
+          showToast(`🔔 Pesanan baru #${brandNew.id} dari ${brandNew.customerName}!`);
+        }
+      }
+    }
 
     const changed =
-      prevOrders !== JSON.stringify(state.orders) ||
-      prevMenus  !== JSON.stringify(state.menus) ||
-      prevStore  !== JSON.stringify(state.store);
+      prevOrdersJson !== JSON.stringify(state.orders) ||
+      prevMenusJson  !== JSON.stringify(state.menus) ||
+      prevStoreJson  !== JSON.stringify(state.store);
 
     if (changed) {
       saveState(false);
-      // Avoid interrupting user typing in forms
       const activeTag = document.activeElement?.tagName;
       if (!['INPUT', 'TEXTAREA', 'SELECT'].includes(activeTag)) {
         render();
       }
     }
-  } catch (e) {}
+  } catch (e) {
+    firebaseConnected = false;
+  }
 }
 
 function startFirebaseSync() {
   clearInterval(firebasePollTimer);
   pullFromFirebase();
-  firebasePollTimer = setInterval(pullFromFirebase, 3000);
+  firebasePollTimer = setInterval(pullFromFirebase, 2500);
 }
 
-function openFirebaseModal() {
-  document.getElementById('firebaseUrlInput').value = firebaseUrl || '';
-  updateShareLinkPreview();
-  document.getElementById('firebaseModal').classList.add('open');
-}
-
-function updateShareLinkPreview() {
-  const box = document.getElementById('shareLinkBox');
-  const inp = document.getElementById('shareLinkInput');
-  if (firebaseUrl) {
-    const base = window.location.href.split('?')[0];
-    inp.value = base + '?fb=' + encodeURIComponent(firebaseUrl);
-    box.style.display = 'block';
-  } else {
-    box.style.display = 'none';
-  }
-}
-
-async function saveFirebaseConfig() {
-  const raw = document.getElementById('firebaseUrlInput').value.trim().replace(/\/+$/, '');
+function updateFirebaseUrlFromSettings(e) {
+  e.preventDefault();
+  const raw = document.getElementById('setFbUrl').value.trim().replace(/\/+$/, '');
   if (!raw.startsWith('https://')) {
-    showToast('Masukkan URL Firebase yang diawali https://');
-    return;
+    return showToast('URL Firebase harus diawali https://');
   }
   firebaseUrl = raw;
   localStorage.setItem(FB_URL_KEY, raw);
-  updateSyncButtonUI();
-  updateShareLinkPreview();
-  await pullFromFirebase();
   startFirebaseSync();
-  showToast('Terhubung ke Firebase Cloud Sync!');
+  showToast('URL Firebase diperbarui & tersinkronisasi!');
 }
 
-function disconnectFirebase() {
-  firebaseUrl = '';
-  localStorage.removeItem(FB_URL_KEY);
-  clearInterval(firebasePollTimer);
-  updateSyncButtonUI();
-  updateShareLinkPreview();
-  closeModal('firebaseModal');
-  showToast('Beralih ke mode LocalStorage');
+function resetAllDataToDefault() {
+  if (!confirm('Reset seluruh data menu, pesanan, dan pengaturan ke kondisi awal?')) return;
+  const keepCart = [];
+  state = getInitialData();
+  state.cart = keepCart;
+  saveState(false);
+  seedInitialDataToFirebase();
+  render();
+  showToast('Data berhasil direset ke awal');
 }
 
-function copyShareLink() {
-  const inp = document.getElementById('shareLinkInput');
-  inp.select();
-  navigator.clipboard?.writeText(inp.value);
-  showToast('Link presentasi Cloud Sync disalin!');
+// ===== AUTHENTICATION ACTIONS (MASUK SEBAGAI) =====
+function handleCustomerLogin(e) {
+  e.preventDefault();
+  const name = document.getElementById('custLoginName').value.trim();
+  const email = document.getElementById('custLoginEmail').value.trim();
+  if (!name || !email) {
+    return showToast('Silakan isi Nama dan Email Anda terlebih dahulu');
+  }
+  const last = getLastCustomer();
+  const phone = (last && last.email === email && last.phone) ? last.phone : '';
+  const custData = { role: 'customer', name, email, phone };
+  saveSession(custData);
+  saveLastCustomer({ name, email, phone });
+  ui.custScreen = 'home';
+  render();
+  showToast(`Selamat datang, ${name}! Silakan pilih pesanan.`);
+}
+
+function fillPreviousCustomer() {
+  const last = getLastCustomer();
+  if (!last) return;
+  document.getElementById('custLoginName').value = last.name || '';
+  document.getElementById('custLoginEmail').value = last.email || '';
+}
+
+function handleAdminLogin(e) {
+  e.preventDefault();
+  const userInp = document.getElementById('adminLoginUser').value.trim();
+  const passInp = document.getElementById('adminLoginPass').value;
+
+  const validUser = (state.adminAccount.username || 'admin').toLowerCase();
+  const validEmail = (state.adminAccount.email || 'admin@terastondano.com').toLowerCase();
+  const validPass = state.adminAccount.password || 'admin123';
+
+  if ((userInp.toLowerCase() === validUser || userInp.toLowerCase() === validEmail) && passInp === validPass) {
+    saveSession({
+      role: 'admin',
+      name: state.adminAccount.name,
+      username: state.adminAccount.username
+    });
+    ui.adminScreen = 'dashboard';
+    render();
+    showToast(`Berhasil masuk sebagai ${state.adminAccount.name}`);
+  } else {
+    showToast('Username atau Password Admin salah!');
+  }
+}
+
+function fillDefaultAdmin() {
+  document.getElementById('adminLoginUser').value = state.adminAccount.username || 'admin';
+  document.getElementById('adminLoginPass').value = state.adminAccount.password || 'admin123';
+}
+
+function logoutAccount() {
+  const prevRole = session ? session.role : 'customer';
+  saveSession(null);
+  ui.loginTab = prevRole;
+  render();
+  showToast('Anda telah keluar. Silakan pilih opsi masuk kembali.');
+}
+
+// ===== NAVIGATION HELPERS =====
+function goCust(screen) {
+  ui.custScreen = screen;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
+}
+
+function goAdmin(screen) {
+  ui.adminScreen = screen;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  render();
 }
 
 function closeModal(id) {
   document.getElementById(id).classList.remove('open');
 }
 
-// ===== TOP SWITCHERS & QUICK NAV =====
-function switchRole(role) {
-  ui.role = role;
-  document.getElementById('btnRoleCustomer').classList.toggle('active', role === 'customer');
-  document.getElementById('btnRoleAdmin').classList.toggle('active', role === 'admin');
-  render();
-}
-
-function switchView(view) {
-  ui.view = view;
-  document.body.classList.toggle('desktop-mode', view === 'desktop');
-  document.getElementById('btnViewMobile').classList.toggle('active', view === 'mobile');
-  document.getElementById('btnViewDesktop').classList.toggle('active', view === 'desktop');
-}
-
-function goCust(screen) {
-  ui.role = 'customer';
-  ui.custScreen = screen;
-  document.getElementById('btnRoleCustomer').classList.add('active');
-  document.getElementById('btnRoleAdmin').classList.remove('active');
-  render();
-}
-
-function goAdmin(screen) {
-  ui.role = 'admin';
-  ui.adminScreen = screen;
-  document.getElementById('btnRoleAdmin').classList.add('active');
-  document.getElementById('btnRoleCustomer').classList.remove('active');
-  render();
-}
-
-function renderQuickNav() {
-  const nav = document.getElementById('quickNav');
-  if (ui.role === 'customer') {
-    const screens = [
-      ['login', 'Login'],
-      ['register', '1. Registrasi'],
-      ['home', '2. Beranda'],
-      ['menu', '3. Daftar Menu'],
-      ['detail', '4. Detail Menu'],
-      ['cart', '5. Keranjang'],
-      ['checkout', '6. Checkout'],
-      ['status', '7. Status Pesanan'],
-      ['history', '8. Riwayat']
-    ];
-    nav.innerHTML = `<span class="quick-nav-label">Layar Pelanggan:</span>` +
-      screens.map(([id, label]) =>
-        `<button class="quick-pill ${ui.custScreen === id ? 'active' : ''}" onclick="goCust('${id}')">${label}</button>`
-      ).join('');
-  } else {
-    const screens = [
-      ['login', '1. Login Admin'],
-      ['dashboard', '2. Dashboard'],
-      ['orders', '3. Kelola Pesanan'],
-      ['orderDetail', '4. Detail Pesanan'],
-      ['menus', '5. Kelola Menu'],
-      ['menuForm', '6. Tambah/Edit Menu'],
-      ['reports', '7. Laporan'],
-      ['settings', '8. Pengaturan']
-    ];
-    nav.innerHTML = `<span class="quick-nav-label">Layar Admin:</span>` +
-      screens.map(([id, label]) =>
-        `<button class="quick-pill ${ui.adminScreen === id ? 'active' : ''}" onclick="goAdmin('${id}')">${label}</button>`
-      ).join('');
-  }
-}
-
-// ===== STATUS BADGE HELPER =====
 function statusBadge(status) {
   const map = {
     'Menunggu': 'badge-waiting',
@@ -1764,9 +1654,15 @@ function getCartTotal() {
   return getCartDetailed().reduce((s, x) => s + x.subtotal, 0);
 }
 
-function getTimeClock() {
-  const now = new Date();
-  return now.toTimeString().slice(0, 5);
+function getCustomerOrders() {
+  if (!session || session.role !== 'customer') return [];
+  if (ui.showAllOrdersInCust) return state.orders;
+  const emailLow = (session.email || '').toLowerCase();
+  const nameLow  = (session.name || '').toLowerCase();
+  return state.orders.filter(o =>
+    (o.customerEmail && o.customerEmail.toLowerCase() === emailLow) ||
+    (o.customerName && o.customerName.toLowerCase() === nameLow)
+  );
 }
 
 // ===== CUSTOMER ACTIONS =====
@@ -1780,22 +1676,20 @@ function openMenuDetail(menuId) {
 function quickAddToCart(menuId, event) {
   if (event) event.stopPropagation();
   if (!state.store.isOpen) {
-    showToast('Maaf, toko sedang tutup sementara');
-    return;
+    return showToast('Maaf, toko sedang tutup sementara');
   }
-  const existing = state.cart.find(c => c.menuId === menuId);
+  const existing = state.cart.find(c => c.menuId === menuId && !c.note);
   if (existing) existing.qty += 1;
   else state.cart.push({ menuId, qty: 1, note: '' });
   saveState(false);
   render();
   const m = state.menus.find(x => x.id === menuId);
-  showToast(`${m ? m.name : 'Menu'} ditambahkan ke keranjang`);
+  showToast(`+1 ${m ? m.name : 'Menu'} masuk keranjang`);
 }
 
 function addDetailToCart() {
   if (!state.store.isOpen) {
-    showToast('Maaf, toko sedang tutup sementara');
-    return;
+    return showToast('Maaf, toko sedang tutup sementara');
   }
   const noteEl = document.getElementById('detailNoteInput');
   const note = noteEl ? noteEl.value.trim() : '';
@@ -1803,7 +1697,7 @@ function addDetailToCart() {
   if (existing) existing.qty += ui.detailQty;
   else state.cart.push({ menuId: ui.selectedMenuId, qty: ui.detailQty, note });
   saveState(false);
-  showToast('Berhasil masuk ke keranjang!');
+  showToast('Menu ditambahkan ke keranjang!');
   goCust('cart');
 }
 
@@ -1816,36 +1710,6 @@ function updateCartQty(idx, delta) {
   render();
 }
 
-function removeCartItem(idx) {
-  state.cart.splice(idx, 1);
-  saveState(false);
-  render();
-}
-
-function submitCustomerLogin(e) {
-  e.preventDefault();
-  const email = document.getElementById('loginEmail').value.trim();
-  if (email) state.customerUser.email = email;
-  saveState(false);
-  showToast(`Selamat datang kembali, ${state.customerUser.name}!`);
-  goCust('home');
-}
-
-function submitCustomerRegister(e) {
-  e.preventDefault();
-  const name = document.getElementById('regName').value.trim();
-  const email = document.getElementById('regEmail').value.trim();
-  const pass = document.getElementById('regPass').value;
-  const pass2 = document.getElementById('regPass2').value;
-  if (!name || !email) return showToast('Lengkapi nama dan email terlebih dahulu');
-  if (pass !== pass2) return showToast('Konfirmasi kata sandi tidak cocok');
-  state.customerUser.name = name;
-  state.customerUser.email = email;
-  saveState(false);
-  showToast(`Akun ${name} berhasil dibuat!`);
-  goCust('home');
-}
-
 function placeOrder(e) {
   e.preventDefault();
   if (!state.store.isOpen) {
@@ -1854,10 +1718,16 @@ function placeOrder(e) {
   const items = getCartDetailed();
   if (!items.length) return showToast('Keranjang masih kosong');
 
-  const name = document.getElementById('coName').value.trim() || state.customerUser.name;
-  const phone = document.getElementById('coPhone').value.trim() || state.customerUser.phone;
-  state.customerUser.name = name;
-  state.customerUser.phone = phone;
+  const name = document.getElementById('coName').value.trim() || session.name;
+  const email = document.getElementById('coEmail').value.trim() || session.email;
+  const phone = document.getElementById('coPhone').value.trim() || '-';
+
+  // Update session & remembered customer info
+  session.name = name;
+  session.email = email;
+  session.phone = phone === '-' ? '' : phone;
+  saveSession(session);
+  saveLastCustomer({ name, email, phone: session.phone });
 
   const num = String(state.orderSeq++).padStart(3, '0');
   const orderId = 'TRS' + num;
@@ -1868,6 +1738,7 @@ function placeOrder(e) {
   const newOrder = {
     id: orderId,
     customerName: name,
+    customerEmail: email,
     phone,
     method: ui.checkoutMethod,
     table: ui.checkoutMethod === 'Dine In' ? ui.checkoutTable : '-',
@@ -1888,8 +1759,9 @@ function placeOrder(e) {
   state.orders.unshift(newOrder);
   state.cart = [];
   ui.activeOrderId = orderId;
-  saveState(true);
-  showToast(`Pesanan #${orderId} berhasil dikirim ke dapur!`);
+  saveState(false);
+  pushSingleOrderToFirebase(newOrder);
+  showToast(`Pesanan #${orderId} terkirim ke kasir!`);
   goCust('status');
 }
 
@@ -1899,18 +1771,20 @@ function openOrderStatus(orderId) {
 }
 
 // ===== ADMIN ACTIONS =====
-function submitAdminLogin(e) {
-  e.preventDefault();
-  const email = document.getElementById('admEmail').value.trim();
-  if (email) state.adminAccount.email = email;
-  saveState(false);
-  showToast('Berhasil masuk ke Dashboard Admin');
-  goAdmin('dashboard');
-}
-
 function openAdminOrder(orderId) {
   ui.activeOrderId = orderId;
   goAdmin('orderDetail');
+}
+
+function quickAdvanceOrder(orderId, nextStatus, event) {
+  if (event) event.stopPropagation();
+  const order = state.orders.find(o => o.id === orderId);
+  if (!order) return;
+  order.status = nextStatus;
+  saveState(false);
+  pushSingleOrderToFirebase(order);
+  render();
+  showToast(`Pesanan #${orderId} → ${nextStatus}`);
 }
 
 function updateOrderStatus(orderId) {
@@ -1919,7 +1793,8 @@ function updateOrderStatus(orderId) {
   const order = state.orders.find(o => o.id === orderId);
   if (!order) return;
   order.status = selected.value;
-  saveState(true);
+  saveState(false);
+  pushSingleOrderToFirebase(order);
   render();
   showToast(`Status #${orderId} diperbarui menjadi "${order.status}"`);
 }
@@ -1957,7 +1832,7 @@ function saveMenuForm(e) {
     if (m) {
       Object.assign(m, { name, category, price, desc, icon, recommended, active, bg: bgMap[category] || m.bg });
     }
-    showToast(`Menu "${name}" berhasil diperbarui`);
+    showToast(`Menu "${name}" diperbarui`);
   } else {
     state.menus.unshift({
       id: 'mn' + Date.now(),
@@ -1971,7 +1846,7 @@ function saveMenuForm(e) {
       active,
       soldBase: 0
     });
-    showToast(`Menu baru "${name}" berhasil ditambahkan`);
+    showToast(`Menu baru "${name}" ditambahkan`);
   }
   ui.editingMenuId = null;
   saveState(true);
@@ -1984,13 +1859,13 @@ function toggleMenuActive(menuId) {
   m.active = !m.active;
   saveState(true);
   render();
-  showToast(`${m.name} kini ${m.active ? 'Aktif' : 'Nonaktif'}`);
+  showToast(`${m.name}: ${m.active ? 'Tersedia' : 'Habis / Nonaktif'}`);
 }
 
 function deleteMenu(menuId) {
   const m = state.menus.find(x => x.id === menuId);
   if (!m) return;
-  if (!confirm(`Hapus menu "${m.name}"?`)) return;
+  if (!confirm(`Hapus menu "${m.name}" secara permanen?`)) return;
   state.menus = state.menus.filter(x => x.id !== menuId);
   saveState(true);
   render();
@@ -2012,7 +1887,7 @@ function saveStoreInfo(e) {
   state.store.phone = document.getElementById('setStorePhone').value.trim();
   saveState(true);
   render();
-  showToast('Info Rumah Kopi disimpan');
+  showToast('Informasi toko berhasil disimpan');
 }
 
 function addTable() {
@@ -2049,11 +1924,23 @@ function togglePayment(idx) {
 
 function saveAdminAccount(e) {
   e.preventDefault();
-  state.adminAccount.name = document.getElementById('setAdmName').value.trim() || state.adminAccount.name;
-  state.adminAccount.email = document.getElementById('setAdmEmail').value.trim() || state.adminAccount.email;
+  const newName = document.getElementById('setAdmName').value.trim();
+  const newUser = document.getElementById('setAdmUsername').value.trim();
+  const newPass = document.getElementById('setAdmPassword').value.trim();
+  if (!newUser || !newPass) return showToast('Username dan Password tidak boleh kosong');
+
+  state.adminAccount.name = newName || state.adminAccount.name;
+  state.adminAccount.username = newUser;
+  state.adminAccount.password = newPass;
+
+  if (session && session.role === 'admin') {
+    session.name = state.adminAccount.name;
+    session.username = state.adminAccount.username;
+    saveSession(session);
+  }
   saveState(true);
   render();
-  showToast('Profil Admin diperbarui');
+  showToast('Kredensial & Profil Admin diperbarui');
 }
 
 function openReceipt(orderId) {
@@ -2074,6 +1961,7 @@ function openReceipt(orderId) {
       <div class="receipt-row"><span>No. Pesanan</span><strong>#${escapeHtml(o.id)}</strong></div>
       <div class="receipt-row"><span>Tanggal</span><span>${escapeHtml(o.dateLabel)}</span></div>
       <div class="receipt-row"><span>Pemesan</span><span>${escapeHtml(o.customerName)}</span></div>
+      ${o.customerEmail ? `<div class="receipt-row"><span>Email</span><span>${escapeHtml(o.customerEmail)}</span></div>` : ''}
       <div class="receipt-row"><span>Metode</span><span>${escapeHtml(o.method)}${o.method==='Dine In'?' ('+escapeHtml(o.table)+')':''}</span></div>
       <div class="receipt-row"><span>Bayar</span><span>${escapeHtml(o.payment)}</span></div>
       <hr class="receipt-hr"/>
@@ -2092,13 +1980,14 @@ function openReceipt(orderId) {
 }
 
 function exportReportCSV() {
-  const headers = ['No Pesanan', 'Tanggal', 'Pelanggan', 'Metode', 'Meja', 'Pembayaran', 'Status', 'Total (Rp)'];
+  const headers = ['No Pesanan', 'Tanggal', 'Pelanggan', 'Email', 'Metode', 'Meja', 'Pembayaran', 'Status', 'Total (Rp)'];
   const lines = [headers.join(',')];
   state.orders.forEach(o => {
     lines.push([
       '#' + o.id,
       `"${o.dateLabel}"`,
       `"${o.customerName}"`,
+      `"${o.customerEmail || '-'}"`,
       `"${o.method}"`,
       `"${o.table}"`,
       `"${o.payment}"`,
@@ -2116,25 +2005,115 @@ function exportReportCSV() {
   showToast('Laporan CSV berhasil diunduh!');
 }
 
-// ===== RENDERERS: CUSTOMER SCREENS =====
-function renderStatusBar(isLight = false) {
+// ===== RENDERER 1: LOGIN GATEWAY ("MASUK SEBAGAI") =====
+function renderLoginGateway() {
+  const isCust = ui.loginTab === 'customer';
+  const lastCust = getLastCustomer();
+
   return `
-    <div class="android-statusbar ${isLight ? 'light' : ''}">
-      <span>${getTimeClock()}</span>
-      <div class="status-icons">
-        <span>5G</span>
-        <span>▲</span>
-        <span>🔋 94%</span>
+    <div class="login-stage">
+      <div class="login-card">
+        <div class="login-brand">
+          <div class="logo-badge">☕</div>
+          <h1>TerasFood</h1>
+          <p>${escapeHtml(state.store.name)}</p>
+          <div class="login-status-row">
+            <span class="status-chip">
+              <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
+              ${state.store.isOpen ? 'Buka • ' + escapeHtml(state.store.hours) : 'Tutup Sementara'}
+            </span>
+            <span class="status-chip">
+              <span class="dot-open"></span>
+              Cloud Sync Aktif
+            </span>
+          </div>
+        </div>
+
+        <span class="role-selector-label">Masuk Sebagai</span>
+        <div class="role-tabs">
+          <button type="button" class="role-tab ${isCust ? 'active' : ''}" onclick="ui.loginTab='customer'; render();">
+            <span>👤</span> Pelanggan
+          </button>
+          <button type="button" class="role-tab ${!isCust ? 'active' : ''}" onclick="ui.loginTab='admin'; render();">
+            <span>🛡️</span> Admin / Kasir
+          </button>
+        </div>
+
+        ${isCust ? `
+          <form onsubmit="handleCustomerLogin(event)">
+            <p class="text-muted mb-12" style="line-height:1.45;">
+              Silakan masukkan <strong>Nama</strong> dan <strong>Email</strong> Anda untuk mulai melihat menu dan memesan langsung dari meja.
+            </p>
+
+            ${lastCust && lastCust.name ? `
+              <button type="button" class="quick-fill-chip" onclick="fillPreviousCustomer()">
+                <span>⚡ Gunakan data terakhir: <strong>${escapeHtml(lastCust.name)}</strong></span>
+                <span>Isi →</span>
+              </button>
+            ` : ''}
+
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input id="custLoginName" type="text" class="form-input" placeholder="Contoh: Imelia Supit" required autocomplete="name" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alamat Email</label>
+              <input id="custLoginEmail" type="email" class="form-input" placeholder="nama@email.com" required autocomplete="email" />
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-8">
+              Masuk untuk Pesan →
+            </button>
+          </form>
+        ` : `
+          <form onsubmit="handleAdminLogin(event)">
+            <p class="text-muted mb-12" style="line-height:1.45;">
+              Khusus pengelola & kasir <strong>${escapeHtml(state.store.name)}</strong> untuk menerima pesanan dan mengelola menu.
+            </p>
+
+            <div class="form-group">
+              <label class="form-label">Username Admin</label>
+              <input id="adminLoginUser" type="text" class="form-input" placeholder="Masukkan username" required autocomplete="username" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <div class="pw-wrap">
+                <input id="adminLoginPass" type="${ui.showAdminPw ? 'text' : 'password'}" class="form-input" placeholder="Masukkan password" required autocomplete="current-password" style="padding-right:40px;" />
+                <button type="button" class="pw-toggle" onclick="ui.showAdminPw=!ui.showAdminPw; render();" title="Lihat/Sembunyikan Password">
+                  ${ui.showAdminPw ? '🙈' : '👁️'}
+                </button>
+              </div>
+            </div>
+
+            <div class="flex-between mb-12" style="background:var(--coffee-50);padding:8px 11px;border-radius:10px;border:1px solid var(--gray-200);font-size:11.5px;">
+              <span style="color:var(--gray-700);">Default: <strong>${escapeHtml(state.adminAccount.username)}</strong> / <strong>${escapeHtml(state.adminAccount.password)}</strong></span>
+              <button type="button" onclick="fillDefaultAdmin()" style="border:none;background:none;color:var(--coffee-700);font-weight:800;cursor:pointer;font-family:inherit;font-size:11.5px;">Isi Otomatis</button>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-8">
+              Masuk ke Dashboard Admin →
+            </button>
+          </form>
+        `}
+
+        <div class="login-footer">
+          ${escapeHtml(state.store.address)}<br/>
+          TerasFood Digital Ordering & POS System
+        </div>
       </div>
     </div>
   `;
 }
 
+// ===== RENDERER 2: CUSTOMER APPLICATION =====
 function renderCustomerBottomNav(active) {
   const cartCount = getCartCount();
-  const activeOrders = state.orders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
+  const myOrders = getCustomerOrders();
+  const activeOrders = myOrders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
   return `
-    <div class="bottom-nav">
+    <nav class="bottom-nav">
       <button class="nav-item ${active==='home'?'active':''}" onclick="goCust('home')">
         <span class="nav-icon">🏠</span><span>Beranda</span>
       </button>
@@ -2146,176 +2125,106 @@ function renderCustomerBottomNav(active) {
         ${cartCount > 0 ? `<span class="nav-badge">${cartCount}</span>` : ''}
       </button>
       <button class="nav-item ${active==='history'?'active':''}" onclick="goCust('history')">
-        <span class="nav-icon">🧾</span><span>Riwayat</span>
+        <span class="nav-icon">🧾</span><span>Pesanan</span>
         ${activeOrders > 0 ? `<span class="nav-badge" style="background:var(--amber-500);">${activeOrders}</span>` : ''}
       </button>
-    </div>
+    </nav>
   `;
 }
 
 function renderCustomerApp() {
   const s = ui.custScreen;
+  const firstName = (session.name || 'Pelanggan').split(' ')[0];
 
-  // LOGIN PELANGGAN
-  if (s === 'login') {
-    return `
-      ${renderStatusBar(true)}
-      <div class="app-body">
-        <div class="auth-wrap">
-          <div class="auth-logo">
-            <div class="logo-circle">☕</div>
-            <h2>TerasFood</h2>
-            <p>${escapeHtml(state.store.name)}</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:17px;font-weight:800;margin-bottom:14px;color:var(--coffee-900);">Masuk ke Akun</h3>
-            <form onsubmit="submitCustomerLogin(event)">
-              <div class="form-group">
-                <label class="form-label">Email</label>
-                <input id="loginEmail" type="email" class="form-input" value="${escapeHtml(state.customerUser.email)}" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Kata Sandi</label>
-                <input type="password" class="form-input" value="12345678" required />
-              </div>
-              <button type="submit" class="btn btn-primary mt-8">Masuk</button>
-            </form>
-            <div class="auth-divider">atau</div>
-            <button class="btn btn-outline" onclick="showToast('Login Google berhasil!'); goCust('home')">
-              <span>🔵</span> Masuk dengan Google
-            </button>
-            <div class="auth-switch">
-              Belum punya akun? <a onclick="goCust('register')">Daftar</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  // 1. REGISTRASI PELANGGAN
-  if (s === 'register') {
-    return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('login')">←</button>
-          <h2>Registrasi</h2>
-        </div>
-      </div>
-      <div class="app-body">
-        <div class="auth-wrap" style="margin-top:0;">
-          <div class="card">
-            <h3 style="font-size:17px;font-weight:800;margin-bottom:4px;color:var(--coffee-900);">Buat Akun Baru</h3>
-            <p class="text-muted mb-12">Daftar untuk memesan kopi & makanan favorit di Teras Tondano.</p>
-            <form onsubmit="submitCustomerRegister(event)">
-              <div class="form-group">
-                <label class="form-label">Nama Lengkap</label>
-                <input id="regName" class="form-input" placeholder="Contoh: Imelia Supit" value="${escapeHtml(state.customerUser.name)}" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email</label>
-                <input id="regEmail" type="email" class="form-input" placeholder="nama@email.com" value="${escapeHtml(state.customerUser.email)}" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Kata Sandi</label>
-                <input id="regPass" type="password" class="form-input" value="12345678" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Konfirmasi Kata Sandi</label>
-                <input id="regPass2" type="password" class="form-input" value="12345678" required />
-              </div>
-              <button type="submit" class="btn btn-primary mt-8">Daftar</button>
-            </form>
-            <div class="auth-switch">
-              Sudah punya akun? <a onclick="goCust('login')">Masuk</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  // 2. BERANDA
+  // 1. BERANDA
   if (s === 'home') {
     const activeMenus = state.menus.filter(m => m.active);
     const recMenus = activeMenus.filter(m => m.recommended);
-    const firstName = state.customerUser.name.split(' ')[0];
-    const latestActive = state.orders.find(o => o.status === 'Menunggu' || o.status === 'Diproses');
+    const myOrders = getCustomerOrders();
+    const latestActive = myOrders.find(o => o.status === 'Menunggu' || o.status === 'Diproses');
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <span style="font-size:20px;">☕</span>
-          <div>
-            <h2 style="line-height:1.15;">TerasFood</h2>
-            <span style="font-size:11px;color:#E2CFC0;">${escapeHtml(state.store.name)}</span>
-          </div>
-        </div>
-        <button class="header-action-btn" onclick="goCust('cart')">
-          🛒 Keranjang
-          ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
-        </button>
-      </div>
-
-      <div class="app-body">
-        <div class="hero-card">
-          <div class="hero-greeting">Selamat Datang,</div>
-          <div class="hero-name">${escapeHtml(firstName)}! 👋</div>
-          <div class="store-pill">
-            <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
-            ${state.store.isOpen ? 'Toko Buka • ' + escapeHtml(state.store.hours) : 'Toko Sedang Tutup Sementara'}
-          </div>
-        </div>
-
-        ${latestActive ? `
-          <div class="card mb-12" style="border-left:4px solid var(--amber-500);cursor:pointer;" onclick="openOrderStatus('${latestActive.id}')">
-            <div class="flex-between">
-              <div>
-                <div style="font-size:11.5px;color:var(--gray-600);font-weight:700;">PESANAN AKTIF • #${escapeHtml(latestActive.id)}</div>
-                <div style="font-size:13.5px;font-weight:800;margin-top:2px;">${latestActive.status === 'Diproses' ? 'Sedang disiapkan oleh dapur' : 'Menunggu konfirmasi kasir'}</div>
-              </div>
-              ${statusBadge(latestActive.status)}
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <span style="font-size:22px;">☕</span>
+            <div style="min-width:0;">
+              <h2>TerasFood</h2>
+              <span class="header-sub">${escapeHtml(session.name)} • ${escapeHtml(session.email)}</span>
             </div>
           </div>
-        ` : ''}
+          <div class="header-actions">
+            <button class="header-btn" onclick="goCust('cart')" title="Keranjang">
+              🛒
+              ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
+            </button>
+            <button class="header-btn logout-btn" onclick="logoutAccount()" title="Keluar Akun">
+              Keluar
+            </button>
+          </div>
+        </header>
 
-        <div class="tabs">
-          <button class="tab-pill active" onclick="ui.menuCategory='Semua'; goCust('menu')">🍽️ Semua</button>
-          <button class="tab-pill" onclick="ui.menuCategory='Makanan'; goCust('menu')">🍛 Makanan</button>
-          <button class="tab-pill" onclick="ui.menuCategory='Minuman'; goCust('menu')">☕ Minuman</button>
-          <button class="tab-pill" onclick="ui.menuCategory='Cemilan'; goCust('menu')">🍌 Cemilan</button>
-        </div>
+        <div class="app-body">
+          <div class="hero-card">
+            <div class="hero-greeting">Selamat Datang di ${escapeHtml(state.store.name)},</div>
+            <div class="hero-name">${escapeHtml(firstName)}! 👋</div>
+            <div>
+              <span class="store-pill">
+                <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
+                ${state.store.isOpen ? 'Buka • ' + escapeHtml(state.store.hours) : 'Toko Tutup Sementara'}
+              </span>
+              <span class="store-pill">📍 Tondano, Minahasa</span>
+            </div>
+          </div>
 
-        <div class="section-head">
-          <h3>Menu Rekomendasi</h3>
-          <button class="section-link" onclick="ui.menuCategory='Semua'; goCust('menu')">Lihat Semua →</button>
-        </div>
-
-        <div class="menu-grid">
-          ${recMenus.map(m => `
-            <div class="menu-card" onclick="openMenuDetail('${m.id}')">
-              <div class="menu-thumb" style="background:${m.bg};">
-                <span class="menu-cat-tag">${escapeHtml(m.category)}</span>
-                <span>${m.icon}</span>
+          ${latestActive ? `
+            <div class="card mb-12" style="border-left:4px solid var(--amber-500);cursor:pointer;" onclick="openOrderStatus('${latestActive.id}')">
+              <div class="flex-between">
+                <div>
+                  <div style="font-size:11.5px;color:var(--gray-600);font-weight:700;">PESANAN AKTIF ANDA • #${escapeHtml(latestActive.id)}</div>
+                  <div style="font-size:13.5px;font-weight:800;margin-top:2px;">${latestActive.status === 'Diproses' ? 'Sedang diracik / dimasak oleh dapur' : 'Menunggu konfirmasi kasir'}</div>
+                </div>
+                ${statusBadge(latestActive.status)}
               </div>
-              <div class="menu-info">
-                <div class="menu-title">${escapeHtml(m.name)}</div>
-                <div class="menu-bottom">
-                  <span class="menu-price">${rp(m.price)}</span>
-                  <button class="add-circle" onclick="quickAddToCart('${m.id}', event)" title="Tambah ke keranjang">+</button>
+            </div>
+          ` : ''}
+
+          <div class="tabs">
+            <button class="tab-pill active" onclick="ui.menuCategory='Semua'; goCust('menu')">🍽️ Semua Menu</button>
+            <button class="tab-pill" onclick="ui.menuCategory='Makanan'; goCust('menu')">🍛 Makanan</button>
+            <button class="tab-pill" onclick="ui.menuCategory='Minuman'; goCust('menu')">☕ Minuman</button>
+            <button class="tab-pill" onclick="ui.menuCategory='Cemilan'; goCust('menu')">🍌 Cemilan</button>
+          </div>
+
+          <div class="section-head">
+            <h3>Menu Rekomendasi</h3>
+            <button class="section-link" onclick="ui.menuCategory='Semua'; goCust('menu')">Lihat Semua →</button>
+          </div>
+
+          <div class="menu-grid">
+            ${recMenus.map(m => `
+              <div class="menu-card" onclick="openMenuDetail('${m.id}')">
+                <div class="menu-thumb" style="background:${m.bg};">
+                  <span class="menu-cat-tag">${escapeHtml(m.category)}</span>
+                  <span>${m.icon}</span>
+                </div>
+                <div class="menu-info">
+                  <div class="menu-title">${escapeHtml(m.name)}</div>
+                  <div class="menu-bottom">
+                    <span class="menu-price">${rp(m.price)}</span>
+                    <button class="add-circle" onclick="quickAddToCart('${m.id}', event)" title="Tambah ke keranjang">+</button>
+                  </div>
                 </div>
               </div>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>
         </div>
+        ${renderCustomerBottomNav('home')}
       </div>
-      ${renderCustomerBottomNav('home')}
     `;
   }
 
-  // 3. DAFTAR MENU
+  // 2. DAFTAR MENU
   if (s === 'menu') {
     const q = ui.menuSearch.toLowerCase();
     const filtered = state.menus.filter(m =>
@@ -2325,157 +2234,171 @@ function renderCustomerApp() {
     );
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('home')">←</button>
-          <h2>Daftar Menu</h2>
-        </div>
-        <button class="header-action-btn" onclick="goCust('cart')">
-          🛒 ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
-        </button>
-      </div>
-
-      <div class="app-body">
-        <div class="search-box">
-          <span>🔍</span>
-          <input id="custSearchInput" type="text" placeholder="Cari menu..." value="${escapeHtml(ui.menuSearch)}"
-                 oninput="ui.menuSearch=this.value; render();" />
-        </div>
-
-        <div class="tabs">
-          ${['Semua', 'Makanan', 'Minuman', 'Cemilan'].map(cat =>
-            `<button class="tab-pill ${ui.menuCategory===cat?'active':''}" onclick="ui.menuCategory='${cat}'; render();">${cat}</button>`
-          ).join('')}
-        </div>
-
-        ${filtered.length === 0 ? `
-          <div class="empty-state">
-            <div class="empty-ic">🍽️</div>
-            <div class="text-bold">Menu tidak ditemukan</div>
-            <div class="text-muted">Coba kata kunci atau kategori lain.</div>
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('home')">←</button>
+            <h2>Daftar Menu</h2>
           </div>
-        ` : `
-          <div class="menu-list">
-            ${filtered.map(m => `
-              <div class="menu-row" onclick="openMenuDetail('${m.id}')">
-                <div class="menu-row-thumb" style="background:${m.bg};">${m.icon}</div>
-                <div class="menu-row-info">
-                  <div class="menu-title">${escapeHtml(m.name)}</div>
-                  <div class="menu-row-desc">${escapeHtml(m.desc)}</div>
-                  <div class="menu-price mt-8" style="margin-top:4px;">${rp(m.price)}</div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="goCust('cart')">
+              🛒 ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
+            </button>
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="custSearchInput" type="text" placeholder="Cari kopi, nasi goreng, cemilan..." value="${escapeHtml(ui.menuSearch)}"
+                   oninput="ui.menuSearch=this.value; render();" />
+          </div>
+
+          <div class="tabs">
+            ${['Semua', 'Makanan', 'Minuman', 'Cemilan'].map(cat =>
+              `<button class="tab-pill ${ui.menuCategory===cat?'active':''}" onclick="ui.menuCategory='${cat}'; render();">${cat}</button>`
+            ).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">🍽️</div>
+              <div class="text-bold">Menu tidak ditemukan</div>
+              <div class="text-muted">Coba kata kunci atau kategori lain.</div>
+            </div>
+          ` : `
+            <div class="menu-list">
+              ${filtered.map(m => `
+                <div class="menu-row" onclick="openMenuDetail('${m.id}')">
+                  <div class="menu-row-thumb" style="background:${m.bg};">${m.icon}</div>
+                  <div class="menu-row-info">
+                    <div class="menu-title">${escapeHtml(m.name)}</div>
+                    <div class="menu-row-desc">${escapeHtml(m.desc)}</div>
+                    <div class="menu-price" style="margin-top:4px;">${rp(m.price)}</div>
+                  </div>
+                  <button class="add-circle" onclick="quickAddToCart('${m.id}', event)" title="Tambah">+</button>
                 </div>
-                <button class="add-circle" onclick="quickAddToCart('${m.id}', event)" title="Tambah">+</button>
-              </div>
-            `).join('')}
-          </div>
-        `}
+              `).join('')}
+            </div>
+          `}
+        </div>
+        ${renderCustomerBottomNav('menu')}
       </div>
-      ${renderCustomerBottomNav('menu')}
     `;
   }
 
-  // 4. DETAIL MENU
+  // 3. DETAIL MENU
   if (s === 'detail') {
     const m = state.menus.find(x => x.id === ui.selectedMenuId) || state.menus[0];
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('menu')">←</button>
-          <h2>Detail Menu</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        <div style="border-radius:18px;height:185px;background:${m.bg};display:grid;place-items:center;font-size:78px;margin-bottom:16px;position:relative;">
-          <span class="menu-cat-tag" style="top:12px;left:12px;font-size:11.5px;padding:4px 10px;">${escapeHtml(m.category)}</span>
-          ${m.icon}
-        </div>
-
-        <div class="card">
-          <div class="flex-between" style="align-items:flex-start;">
-            <h3 style="font-size:19px;font-weight:800;color:var(--coffee-900);">${escapeHtml(m.name)}</h3>
-            <span class="price-lg">${rp(m.price)}</span>
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('menu')">←</button>
+            <h2>Detail Menu</h2>
           </div>
-          <p class="text-muted mt-8" style="line-height:1.55;font-size:13.5px;">${escapeHtml(m.desc)}</p>
+          <div class="header-actions">
+            <button class="header-btn" onclick="goCust('cart')">
+              🛒 ${getCartCount() > 0 ? `<span class="badge-count">${getCartCount()}</span>` : ''}
+            </button>
+          </div>
+        </header>
 
-          <div class="form-group mt-16">
-            <label class="form-label">Catatan Pesanan (Opsional)</label>
-            <input id="detailNoteInput" class="form-input" placeholder="Contoh: Tidak pedas, es sedikit..." value="${escapeHtml(ui.detailNote)}" oninput="ui.detailNote=this.value" />
+        <div class="app-body">
+          <div style="border-radius:18px;height:190px;background:${m.bg};display:grid;place-items:center;font-size:80px;margin-bottom:16px;position:relative;">
+            <span class="menu-cat-tag" style="top:12px;left:12px;font-size:11.5px;padding:4px 10px;">${escapeHtml(m.category)}</span>
+            ${m.icon}
           </div>
 
-          <div class="flex-between mt-16" style="padding-top:12px;border-top:1px solid var(--gray-100);">
-            <span class="text-bold" style="font-size:13.5px;">Jumlah Pesanan</span>
-            <div class="qty-control">
-              <button class="qty-btn" onclick="if(ui.detailQty>1){ui.detailQty--;render();}">−</button>
-              <span class="qty-val">${ui.detailQty}</span>
-              <button class="qty-btn" onclick="ui.detailQty++;render();">+</button>
+          <div class="card">
+            <div class="flex-between" style="align-items:flex-start;">
+              <h3 style="font-size:19px;font-weight:800;color:var(--coffee-900);">${escapeHtml(m.name)}</h3>
+              <span class="price-lg">${rp(m.price)}</span>
             </div>
-          </div>
+            <p class="text-muted mt-8" style="line-height:1.55;font-size:13.5px;">${escapeHtml(m.desc)}</p>
 
-          <button class="btn btn-primary mt-16" onclick="addDetailToCart()">
-            🛒 Tambah ke Keranjang • ${rp(m.price * ui.detailQty)}
-          </button>
+            <div class="form-group mt-16">
+              <label class="form-label">Catatan Pesanan (Opsional)</label>
+              <input id="detailNoteInput" class="form-input" placeholder="Contoh: Tidak pedas, less sugar, es sedikit..." value="${escapeHtml(ui.detailNote)}" oninput="ui.detailNote=this.value" />
+            </div>
+
+            <div class="flex-between mt-16" style="padding-top:12px;border-top:1px solid var(--gray-100);">
+              <span class="text-bold" style="font-size:13.5px;">Jumlah Pesanan</span>
+              <div class="qty-control">
+                <button class="qty-btn" onclick="if(ui.detailQty>1){ui.detailQty--;render();}">−</button>
+                <span class="qty-val">${ui.detailQty}</span>
+                <button class="qty-btn" onclick="ui.detailQty++;render();">+</button>
+              </div>
+            </div>
+
+            <button class="btn btn-primary mt-16" onclick="addDetailToCart()">
+              🛒 Tambah ke Keranjang • ${rp(m.price * ui.detailQty)}
+            </button>
+          </div>
         </div>
       </div>
     `;
   }
 
-  // 5. KERANJANG SAYA
+  // 4. KERANJANG SAYA
   if (s === 'cart') {
     const items = getCartDetailed();
     const total = getCartTotal();
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('menu')">←</button>
-          <h2>Keranjang Saya</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        ${items.length === 0 ? `
-          <div class="empty-state">
-            <div class="empty-ic">🛒</div>
-            <div class="text-bold" style="font-size:15px;">Keranjang masih kosong</div>
-            <p class="text-muted mt-8">Yuk pilih kopi dan makanan favoritmu di daftar menu.</p>
-            <button class="btn btn-primary mt-16" style="max-width:220px;" onclick="goCust('menu')">Lihat Daftar Menu</button>
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('menu')">←</button>
+            <h2>Keranjang Saya</h2>
           </div>
-        ` : `
-          <div style="display:flex;flex-direction:column;gap:10px;">
-            ${items.map((it, idx) => `
-              <div class="card" style="display:flex;align-items:center;gap:12px;padding:11px;">
-                <div class="menu-row-thumb" style="width:56px;height:56px;font-size:26px;background:${it.menu.bg};">${it.menu.icon}</div>
-                <div style="flex:1;min-width:0;">
-                  <div class="menu-title">${escapeHtml(it.menu.name)}</div>
-                  <div class="menu-price">${rp(it.menu.price)}</div>
-                  ${it.note ? `<div style="font-size:11px;color:var(--gray-600);">Catatan: ${escapeHtml(it.note)}</div>` : ''}
-                </div>
-                <div class="qty-control">
-                  <button class="qty-btn" onclick="updateCartQty(${idx}, -1)">−</button>
-                  <span class="qty-val">${it.qty}</span>
-                  <button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
-                </div>
-              </div>
-            `).join('')}
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
           </div>
+        </header>
 
-          <div class="card mt-16">
-            <div class="flex-between">
-              <span class="text-muted">Total (${getCartCount()} item)</span>
-              <span class="price-lg">${rp(total)}</span>
+        <div class="app-body">
+          ${items.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">🛒</div>
+              <div class="text-bold" style="font-size:15px;">Keranjang masih kosong</div>
+              <p class="text-muted mt-8">Pilih kopi dan makanan favoritmu di daftar menu.</p>
+              <button class="btn btn-primary mt-16" style="max-width:220px;" onclick="goCust('menu')">Lihat Daftar Menu</button>
             </div>
-            <button class="btn btn-primary mt-12" onclick="goCust('checkout')">Lanjut ke Checkout →</button>
-          </div>
-        `}
+          ` : `
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              ${items.map((it, idx) => `
+                <div class="card" style="display:flex;align-items:center;gap:12px;padding:12px;">
+                  <div class="menu-row-thumb" style="width:56px;height:56px;font-size:26px;background:${it.menu.bg};">${it.menu.icon}</div>
+                  <div style="flex:1;min-width:0;">
+                    <div class="menu-title">${escapeHtml(it.menu.name)}</div>
+                    <div class="menu-price">${rp(it.menu.price)}</div>
+                    ${it.note ? `<div style="font-size:11px;color:var(--gray-600);">Catatan: ${escapeHtml(it.note)}</div>` : ''}
+                  </div>
+                  <div class="qty-control">
+                    <button class="qty-btn" onclick="updateCartQty(${idx}, -1)">−</button>
+                    <span class="qty-val">${it.qty}</span>
+                    <button class="qty-btn" onclick="updateCartQty(${idx}, 1)">+</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <div class="card mt-16">
+              <div class="flex-between">
+                <span class="text-muted">Total (${getCartCount()} item)</span>
+                <span class="price-lg">${rp(total)}</span>
+              </div>
+              <button class="btn btn-primary mt-12" onclick="goCust('checkout')">Lanjut ke Checkout →</button>
+            </div>
+          `}
+        </div>
+        ${renderCustomerBottomNav('cart')}
       </div>
-      ${renderCustomerBottomNav('cart')}
     `;
   }
 
-  // 6. CHECKOUT
+  // 5. CHECKOUT
   if (s === 'checkout') {
     const items = getCartDetailed();
     const total = getCartTotal();
@@ -2489,252 +2412,281 @@ function renderCustomerApp() {
     }
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('cart')">←</button>
-          <h2>Checkout</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        <form onsubmit="placeOrder(event)">
-          <div class="card mb-12">
-            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Data Pemesan</h3>
-            <div class="form-group">
-              <label class="form-label">Nama Lengkap</label>
-              <input id="coName" class="form-input" value="${escapeHtml(state.customerUser.name)}" required />
-            </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">No. HP / WhatsApp</label>
-              <input id="coPhone" class="form-input" value="${escapeHtml(state.customerUser.phone)}" required />
-            </div>
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('cart')">←</button>
+            <h2>Checkout Pesanan</h2>
           </div>
+        </header>
 
-          <div class="card mb-12">
-            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Metode Pengambilan</h3>
-            <div class="option-grid">
-              <button type="button" class="option-card ${ui.checkoutMethod==='Dine In'?'selected':''}" onclick="ui.checkoutMethod='Dine In';render();">
-                <span class="opt-icon">🍽️</span>
-                <div class="opt-title">Makan di Tempat</div>
-                <div class="opt-sub">(Dine In)</div>
-              </button>
-              <button type="button" class="option-card ${ui.checkoutMethod==='Take Away'?'selected':''}" onclick="ui.checkoutMethod='Take Away';render();">
-                <span class="opt-icon">🛍️</span>
-                <div class="opt-title">Bawa Pulang</div>
-                <div class="opt-sub">(Take Away)</div>
-              </button>
-            </div>
-
-            ${ui.checkoutMethod === 'Dine In' ? `
+        <div class="app-body">
+          <form onsubmit="placeOrder(event)">
+            <div class="card mb-12">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Data Pemesan</h3>
+              <div class="form-group">
+                <label class="form-label">Nama Lengkap</label>
+                <input id="coName" class="form-input" value="${escapeHtml(session.name)}" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input id="coEmail" type="email" class="form-input" value="${escapeHtml(session.email)}" required />
+              </div>
               <div class="form-group" style="margin-bottom:0;">
-                <label class="form-label">Pilih Meja Dine In</label>
-                <select class="form-select" onchange="ui.checkoutTable=this.value">
-                  ${activeTables.map(t =>
-                    `<option value="${escapeHtml(t.name)}" ${ui.checkoutTable===t.name?'selected':''}>${escapeHtml(t.name)}</option>`
-                  ).join('')}
-                </select>
+                <label class="form-label">No. HP / WhatsApp (Opsional)</label>
+                <input id="coPhone" class="form-input" placeholder="0812-xxxx-xxxx" value="${escapeHtml(session.phone || '')}" />
               </div>
-            ` : ''}
-          </div>
-
-          <div class="card mb-12">
-            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Metode Pembayaran</h3>
-            <select class="form-select" onchange="ui.checkoutPayment=this.value">
-              ${activePayments.map(p =>
-                `<option value="${escapeHtml(p.name)}" ${ui.checkoutPayment===p.name?'selected':''}>${escapeHtml(p.name)}</option>`
-              ).join('')}
-            </select>
-          </div>
-
-          <div class="card">
-            <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Ringkasan Pesanan</h3>
-            ${items.map(it => `
-              <div class="flex-between" style="font-size:12.5px;margin-bottom:5px;">
-                <span>${it.qty}x ${escapeHtml(it.menu.name)}</span>
-                <span class="text-bold">${rp(it.subtotal)}</span>
-              </div>
-            `).join('')}
-            <div class="flex-between mt-12" style="padding-top:10px;border-top:1px solid var(--gray-200);">
-              <span class="text-bold">Total Pembayaran</span>
-              <span class="price-lg">${rp(total)}</span>
             </div>
-            <button type="submit" class="btn btn-primary mt-12" ${items.length===0?'disabled':''}>
-              ✓ Buat Pesanan Sekarang
-            </button>
-          </div>
-        </form>
+
+            <div class="card mb-12">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Metode Pengambilan</h3>
+              <div class="option-grid">
+                <button type="button" class="option-card ${ui.checkoutMethod==='Dine In'?'selected':''}" onclick="ui.checkoutMethod='Dine In';render();">
+                  <span class="opt-icon">🍽️</span>
+                  <div class="opt-title">Makan di Tempat</div>
+                  <div class="opt-sub">(Dine In)</div>
+                </button>
+                <button type="button" class="option-card ${ui.checkoutMethod==='Take Away'?'selected':''}" onclick="ui.checkoutMethod='Take Away';render();">
+                  <span class="opt-icon">🛍️</span>
+                  <div class="opt-title">Bawa Pulang</div>
+                  <div class="opt-sub">(Take Away)</div>
+                </button>
+              </div>
+
+              ${ui.checkoutMethod === 'Dine In' ? `
+                <div class="form-group" style="margin-bottom:0;">
+                  <label class="form-label">Pilih Meja Dine In</label>
+                  <select class="form-select" onchange="ui.checkoutTable=this.value">
+                    ${activeTables.map(t =>
+                      `<option value="${escapeHtml(t.name)}" ${ui.checkoutTable===t.name?'selected':''}>${escapeHtml(t.name)}</option>`
+                    ).join('')}
+                  </select>
+                </div>
+              ` : ''}
+            </div>
+
+            <div class="card mb-12">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Metode Pembayaran</h3>
+              <select class="form-select" onchange="ui.checkoutPayment=this.value">
+                ${activePayments.map(p =>
+                  `<option value="${escapeHtml(p.name)}" ${ui.checkoutPayment===p.name?'selected':''}>${escapeHtml(p.name)}</option>`
+                ).join('')}
+              </select>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:14.5px;font-weight:800;margin-bottom:8px;">Ringkasan Pesanan</h3>
+              ${items.map(it => `
+                <div class="flex-between" style="font-size:13px;margin-bottom:5px;">
+                  <span>${it.qty}x ${escapeHtml(it.menu.name)}</span>
+                  <span class="text-bold">${rp(it.subtotal)}</span>
+                </div>
+              `).join('')}
+              <div class="flex-between mt-12" style="padding-top:10px;border-top:1px solid var(--gray-200);">
+                <span class="text-bold">Total Pembayaran</span>
+                <span class="price-lg">${rp(total)}</span>
+              </div>
+              <button type="submit" class="btn btn-primary mt-12" ${items.length===0?'disabled':''}>
+                ✓ Konfirmasi & Buat Pesanan
+              </button>
+            </div>
+          </form>
+        </div>
       </div>
     `;
   }
 
-  // 7. STATUS PESANAN
+  // 6. STATUS PESANAN
   if (s === 'status') {
-    const o = state.orders.find(x => x.id === ui.activeOrderId) || state.orders[0];
-    if (!o) return `<div class="app-body"><div class="empty-state">Belum ada pesanan.</div></div>`;
+    const o = state.orders.find(x => x.id === ui.activeOrderId) || getCustomerOrders()[0] || state.orders[0];
+    if (!o) {
+      return `
+        <div class="app-shell customer-shell">
+          <div class="app-body"><div class="empty-state">Belum ada pesanan.</div></div>
+          ${renderCustomerBottomNav('history')}
+        </div>
+      `;
+    }
 
     const stepIndex = { 'Menunggu': 0, 'Diproses': 1, 'Selesai': 2, 'Dibatalkan': -1 }[o.status] ?? 0;
     const statusDesc = {
-      'Menunggu': 'Pesanan diterima, menunggu konfirmasi kasir.',
-      'Diproses': 'Pesanan Anda sedang disiapkan oleh dapur.',
+      'Menunggu': 'Pesanan diterima sistem, menunggu konfirmasi kasir.',
+      'Diproses': 'Pesanan Anda sedang disiapkan oleh dapur & barista.',
       'Selesai': 'Pesanan telah selesai & siap dinikmati!',
       'Dibatalkan': 'Pesanan ini telah dibatalkan.'
     }[o.status];
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('history')">←</button>
-          <h2>Status Pesanan</h2>
-        </div>
-        <button class="header-action-btn" onclick="openReceipt('${o.id}')">🧾 Struk</button>
-      </div>
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('history')">←</button>
+            <h2>Status Pesanan</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" onclick="openReceipt('${o.id}')">🧾 Struk PDF</button>
+          </div>
+        </header>
 
-      <div class="app-body">
-        <div class="card mb-12" style="text-align:center;background:linear-gradient(180deg, #FFFDF9, #FBF4EB);">
-          <div style="width:54px;height:54px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:26px;background:${o.status==='Dibatalkan'?'var(--red-100)':'var(--green-100)'};">
-            ${o.status === 'Dibatalkan' ? '❌' : '✅'}
+        <div class="app-body">
+          <div class="card mb-12" style="text-align:center;background:linear-gradient(180deg, #FFFDF9, #FBF4EB);">
+            <div style="width:54px;height:54px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:26px;background:${o.status==='Dibatalkan'?'var(--red-100)':'var(--green-100)'};">
+              ${o.status === 'Dibatalkan' ? '❌' : '✅'}
+            </div>
+            <h3 style="font-size:17px;font-weight:800;color:var(--coffee-900);">
+              ${o.status === 'Dibatalkan' ? 'Pesanan Dibatalkan' : 'Pesanan Berhasil Dibuat!'}
+            </h3>
+            <p class="text-muted" style="margin-top:4px;">${statusDesc}</p>
           </div>
-          <h3 style="font-size:17px;font-weight:800;color:var(--coffee-900);">
-            ${o.status === 'Dibatalkan' ? 'Pesanan Dibatalkan' : 'Pesanan Berhasil Dibuat!'}
-          </h3>
-          <p class="text-muted mt-8" style="margin-top:4px;">${statusDesc}</p>
-        </div>
 
-        <div class="card mb-12">
-          <div class="flex-between" style="margin-bottom:8px;">
-            <span class="text-muted">No. Pesanan</span>
-            <strong>#${escapeHtml(o.id)}</strong>
-          </div>
-          <div class="flex-between" style="margin-bottom:8px;">
-            <span class="text-muted">Total Pembayaran</span>
-            <strong style="color:var(--coffee-700);">${rp(o.total)}</strong>
-          </div>
-          <div class="flex-between" style="margin-bottom:8px;">
-            <span class="text-muted">Metode</span>
-            <strong>${o.method === 'Dine In' ? 'Makan di Tempat' : 'Bawa Pulang'}</strong>
-          </div>
-          ${o.method === 'Dine In' ? `
+          <div class="card mb-12">
             <div class="flex-between" style="margin-bottom:8px;">
-              <span class="text-muted">Meja</span>
-              <strong>${escapeHtml(o.table)}</strong>
+              <span class="text-muted">No. Pesanan</span>
+              <strong>#${escapeHtml(o.id)}</strong>
             </div>
-          ` : ''}
-          <div class="flex-between">
-            <span class="text-muted">Status Saat Ini</span>
-            ${statusBadge(o.status)}
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">Pemesan</span>
+              <strong>${escapeHtml(o.customerName)}</strong>
+            </div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">Total Pembayaran</span>
+              <strong style="color:var(--coffee-700);">${rp(o.total)}</strong>
+            </div>
+            <div class="flex-between" style="margin-bottom:8px;">
+              <span class="text-muted">Metode</span>
+              <strong>${o.method === 'Dine In' ? 'Makan di Tempat' : 'Bawa Pulang'}</strong>
+            </div>
+            ${o.method === 'Dine In' ? `
+              <div class="flex-between" style="margin-bottom:8px;">
+                <span class="text-muted">Meja</span>
+                <strong>${escapeHtml(o.table)}</strong>
+              </div>
+            ` : ''}
+            <div class="flex-between">
+              <span class="text-muted">Status Saat Ini</span>
+              ${statusBadge(o.status)}
+            </div>
           </div>
-        </div>
 
-        <div class="card mb-12">
-          <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Progres Pesanan</h3>
-          ${o.status === 'Dibatalkan' ? `
-            <div class="timeline">
-              <div class="tl-step cancel">
-                <div class="tl-dot">✕</div>
-                <div>
-                  <div class="tl-title">Pesanan Dibatalkan</div>
-                  <div class="tl-sub">Silakan buat pesanan baru atau hubungi kasir.</div>
+          <div class="card mb-12">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:6px;">Progres Pesanan (Real-Time)</h3>
+            ${o.status === 'Dibatalkan' ? `
+              <div class="timeline">
+                <div class="tl-step cancel">
+                  <div class="tl-dot">✕</div>
+                  <div>
+                    <div class="tl-title">Pesanan Dibatalkan</div>
+                    <div class="tl-sub">Silakan buat pesanan baru atau hubungi kasir.</div>
+                  </div>
                 </div>
               </div>
-            </div>
-          ` : `
-            <div class="timeline">
-              <div class="tl-step ${stepIndex > 0 ? 'done' : 'active'}">
-                <div class="tl-dot">${stepIndex > 0 ? '✓' : '1'}</div>
-                <div>
-                  <div class="tl-title">Menunggu Konfirmasi</div>
-                  <div class="tl-sub">Pesanan masuk ke antrean kasir Teras Tondano.</div>
+            ` : `
+              <div class="timeline">
+                <div class="tl-step ${stepIndex > 0 ? 'done' : 'active'}">
+                  <div class="tl-dot">${stepIndex > 0 ? '✓' : '1'}</div>
+                  <div>
+                    <div class="tl-title">Menunggu Konfirmasi</div>
+                    <div class="tl-sub">Pesanan masuk ke layar kasir Rumah Kopi Teras Tondano.</div>
+                  </div>
+                </div>
+                <div class="tl-step ${stepIndex > 1 ? 'done' : stepIndex === 1 ? 'active' : ''}">
+                  <div class="tl-dot">${stepIndex > 1 ? '✓' : '2'}</div>
+                  <div>
+                    <div class="tl-title">Sedang Diproses</div>
+                    <div class="tl-sub">Pesanan Anda sedang disiapkan oleh dapur & barista.</div>
+                  </div>
+                </div>
+                <div class="tl-step ${stepIndex === 2 ? 'done' : ''}">
+                  <div class="tl-dot">${stepIndex === 2 ? '✓' : '3'}</div>
+                  <div>
+                    <div class="tl-title">Pesanan Selesai</div>
+                    <div class="tl-sub">Siap diantar ke meja / diambil di konter.</div>
+                  </div>
                 </div>
               </div>
-              <div class="tl-step ${stepIndex > 1 ? 'done' : stepIndex === 1 ? 'active' : ''}">
-                <div class="tl-dot">${stepIndex > 1 ? '✓' : '2'}</div>
-                <div>
-                  <div class="tl-title">Sedang Diproses</div>
-                  <div class="tl-sub">Pesanan Anda sedang disiapkan oleh dapur & barista.</div>
-                </div>
-              </div>
-              <div class="tl-step ${stepIndex === 2 ? 'done' : ''}">
-                <div class="tl-dot">${stepIndex === 2 ? '✓' : '3'}</div>
-                <div>
-                  <div class="tl-title">Pesanan Selesai</div>
-                  <div class="tl-sub">Siap diantar ke meja / diambil di konter.</div>
-                </div>
-              </div>
-            </div>
-          `}
-        </div>
+            `}
+          </div>
 
-        <div class="card mb-12">
-          <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Rincian Item</h3>
-          ${o.items.map(it => `
-            <div class="flex-between" style="font-size:13px;margin-bottom:5px;">
-              <span>${it.qty}x ${escapeHtml(it.name)}</span>
-              <span class="text-bold">${rp(it.price * it.qty)}</span>
-            </div>
-          `).join('')}
-        </div>
+          <div class="card mb-12">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:8px;">Rincian Item</h3>
+            ${o.items.map(it => `
+              <div class="flex-between" style="font-size:13px;margin-bottom:5px;">
+                <span>${it.qty}x ${escapeHtml(it.name)}</span>
+                <span class="text-bold">${rp(it.price * it.qty)}</span>
+              </div>
+            `).join('')}
+          </div>
 
-        <button class="btn btn-outline" onclick="goCust('home')">← Kembali ke Beranda</button>
+          <button class="btn btn-outline" onclick="goCust('home')">← Kembali ke Beranda</button>
+        </div>
       </div>
     `;
   }
 
-  // 8. RIWAYAT PESANAN
+  // 7. RIWAYAT PESANAN PELANGGAN
   if (s === 'history') {
     const tab = ui.historyTab;
-    const filtered = state.orders.filter(o => {
+    const baseList = getCustomerOrders();
+    const filtered = baseList.filter(o => {
       if (tab === 'Semua') return true;
       if (tab === 'Diproses') return o.status === 'Diproses' || o.status === 'Menunggu';
       return o.status === tab;
     });
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goCust('home')">←</button>
-          <h2>Riwayat Pesanan</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        <div class="tabs">
-          ${['Semua', 'Diproses', 'Selesai', 'Dibatalkan'].map(t =>
-            `<button class="tab-pill ${tab===t?'active':''}" onclick="ui.historyTab='${t}';render();">${t}</button>`
-          ).join('')}
-        </div>
-
-        ${filtered.length === 0 ? `
-          <div class="empty-state">
-            <div class="empty-ic">🧾</div>
-            <div class="text-bold">Belum ada pesanan di kategori ini</div>
-          </div>
-        ` : filtered.map(o => `
-          <div class="order-card" onclick="openOrderStatus('${o.id}')">
-            <div class="flex-between">
-              <strong style="font-size:14px;color:var(--coffee-900);">#${escapeHtml(o.id)}</strong>
-              ${statusBadge(o.status)}
-            </div>
-            <div class="text-muted" style="margin:4px 0 8px;">${escapeHtml(o.dateLabel)} • ${escapeHtml(o.method)}</div>
-            <div class="flex-between" style="padding-top:8px;border-top:1px solid var(--gray-100);">
-              <span style="font-size:12px;color:var(--gray-600);">${o.items.length} jenis item</span>
-              <strong style="color:var(--coffee-700);">${rp(o.total)}</strong>
+      <div class="app-shell customer-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goCust('home')">←</button>
+            <div>
+              <h2>Pesanan Saya</h2>
+              <span class="header-sub">${escapeHtml(session.name)}</span>
             </div>
           </div>
-        `).join('')}
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="tabs">
+            ${['Semua', 'Diproses', 'Selesai', 'Dibatalkan'].map(t =>
+              `<button class="tab-pill ${tab===t?'active':''}" onclick="ui.historyTab='${t}';render();">${t}</button>`
+            ).join('')}
+          </div>
+
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">🧾</div>
+              <div class="text-bold">Belum ada pesanan atas nama ${escapeHtml(session.name)}</div>
+              <p class="text-muted mt-8">Mulai pesan menu favorit Anda dari tab Beranda atau Menu.</p>
+              <button class="btn btn-primary mt-16" style="max-width:210px;" onclick="goCust('menu')">Pesan Sekarang</button>
+            </div>
+          ` : filtered.map(o => `
+            <div class="order-card" onclick="openOrderStatus('${o.id}')">
+              <div class="flex-between">
+                <strong style="font-size:14px;color:var(--coffee-900);">#${escapeHtml(o.id)}</strong>
+                ${statusBadge(o.status)}
+              </div>
+              <div class="text-muted" style="margin:4px 0 8px;">${escapeHtml(o.dateLabel)} • ${escapeHtml(o.method)}</div>
+              <div class="flex-between" style="padding-top:8px;border-top:1px solid var(--gray-100);">
+                <span style="font-size:12px;color:var(--gray-600);">${o.items.length} jenis item</span>
+                <strong style="color:var(--coffee-700);">${rp(o.total)}</strong>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+        ${renderCustomerBottomNav('history')}
       </div>
-      ${renderCustomerBottomNav('history')}
     `;
   }
 }
 
-// ===== RENDERERS: ADMIN SCREENS =====
+// ===== RENDERER 3: ADMIN APPLICATION =====
 function renderAdminBottomNav(active) {
   const pendingCount = state.orders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
   return `
-    <div class="bottom-nav">
+    <nav class="bottom-nav">
       <button class="nav-item ${active==='dashboard'?'active':''}" onclick="goAdmin('dashboard')">
         <span class="nav-icon">📊</span><span>Dashboard</span>
       </button>
@@ -2749,388 +2701,396 @@ function renderAdminBottomNav(active) {
         <span class="nav-icon">📈</span><span>Laporan</span>
       </button>
       <button class="nav-item ${active==='settings'?'active':''}" onclick="goAdmin('settings')">
-        <span class="nav-icon">⚙️</span><span>Toko</span>
+        <span class="nav-icon">⚙️</span><span>Pengaturan</span>
       </button>
-    </div>
+    </nav>
   `;
 }
 
 function renderAdminApp() {
   const s = ui.adminScreen;
 
-  // 1. LOGIN ADMIN
-  if (s === 'login') {
-    return `
-      ${renderStatusBar(true)}
-      <div class="app-body">
-        <div class="auth-wrap">
-          <div class="auth-logo">
-            <div class="logo-circle">🛡️</div>
-            <h2>TerasFood Admin</h2>
-            <p>${escapeHtml(state.store.name)}</p>
-          </div>
-          <div class="card">
-            <h3 style="font-size:17px;font-weight:800;margin-bottom:14px;color:var(--coffee-900);">Masuk ke Akun Admin</h3>
-            <form onsubmit="submitAdminLogin(event)">
-              <div class="form-group">
-                <label class="form-label">Email Admin</label>
-                <input id="admEmail" type="email" class="form-input" value="${escapeHtml(state.adminAccount.email)}" required />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Kata Sandi</label>
-                <input type="password" class="form-input" value="admin123" required />
-              </div>
-              <button type="submit" class="btn btn-primary mt-8">Masuk Admin</button>
-            </form>
-            <div class="auth-switch">
-              Bukan admin? <a onclick="switchRole('customer')">Beralih ke Aplikasi Pelanggan</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  // 2. DASHBOARD ADMIN
+  // 1. DASHBOARD ADMIN
   if (s === 'dashboard') {
     const activeOrdersCount = state.orders.filter(o => o.status === 'Menunggu' || o.status === 'Diproses').length;
     const activeMenusCount = state.menus.filter(m => m.active).length;
-    const liveRevenue = state.orders.filter(o => o.status !== 'Dibatalkan').reduce((sum, o) => sum + o.total, 0);
-    // Combine baseline daily prototype metric with live orders so new orders visibly increment!
-    const extraOrders = Math.max(0, state.orders.length - 4);
-    const todayOrdersDisplay = 24 + extraOrders;
-    const todayRevDisplay = 850000 + Math.max(0, liveRevenue - 93000);
+    const validOrders = state.orders.filter(o => o.status !== 'Dibatalkan');
+    const totalRevenue = validOrders.reduce((sum, o) => sum + o.total, 0);
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <span style="font-size:20px;">🛡️</span>
-          <div>
-            <h2 style="line-height:1.15;">Dashboard Admin</h2>
-            <span style="font-size:11px;color:#E2CFC0;">${escapeHtml(state.store.name)}</span>
-          </div>
-        </div>
-        <button class="header-action-btn" onclick="goAdmin('settings')">
-          <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
-          ${state.store.isOpen ? 'Buka' : 'Tutup'}
-        </button>
-      </div>
-
-      <div class="app-body">
-        <div class="hero-card" style="padding:16px;">
-          <div class="hero-greeting">Halo, ${escapeHtml(state.adminAccount.name)}!</div>
-          <div style="font-size:14.5px;font-weight:700;">Kelola aktivitas tokomu hari ini</div>
-        </div>
-
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">Pesanan Hari Ini</div>
-            <div class="stat-val">${todayOrdersDisplay}</div>
-            <div class="stat-sub">+${extraOrders + 3} terbaru</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">Pendapatan</div>
-            <div class="stat-val" style="font-size:17px;">${rp(todayRevDisplay)}</div>
-            <div class="stat-sub">Hari ini</div>
-          </div>
-          <div class="stat-card" style="cursor:pointer;" onclick="ui.adminOrderTab='Diproses'; goAdmin('orders');">
-            <div class="stat-label">Diproses / Baru</div>
-            <div class="stat-val" style="color:var(--amber-500);">${activeOrdersCount}</div>
-            <div class="stat-sub" style="color:var(--gray-600);">Perlu tindakan</div>
-          </div>
-          <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('menus');">
-            <div class="stat-label">Menu Aktif</div>
-            <div class="stat-val">${activeMenusCount}</div>
-            <div class="stat-sub" style="color:var(--gray-600);">dari ${state.menus.length} menu</div>
-          </div>
-        </div>
-
-        <div class="section-head">
-          <h3>Pesanan Terbaru</h3>
-          <button class="section-link" onclick="goAdmin('orders')">Kelola Semua →</button>
-        </div>
-
-        ${state.orders.slice(0, 4).map(o => `
-          <div class="order-card" onclick="openAdminOrder('${o.id}')">
-            <div class="flex-between">
-              <div>
-                <strong style="font-size:14px;">#${escapeHtml(o.id)} — ${escapeHtml(o.customerName)}</strong>
-                <div class="text-muted" style="margin-top:2px;">${escapeHtml(o.method)} • ${escapeHtml(o.dateLabel)}</div>
-              </div>
-              <div style="text-align:right;">
-                <div style="font-weight:800;color:var(--coffee-700);margin-bottom:4px;">${rp(o.total)}</div>
-                ${statusBadge(o.status)}
-              </div>
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <span style="font-size:22px;">🛡️</span>
+            <div>
+              <h2>TerasFood Admin</h2>
+              <span class="header-sub">${escapeHtml(state.store.name)}</span>
             </div>
           </div>
-        `).join('')}
+          <div class="header-actions">
+            <button class="header-btn" onclick="ui.soundEnabled=!ui.soundEnabled; render();" title="Suara Notifikasi">
+              ${ui.soundEnabled ? '🔔' : '🔕'}
+            </button>
+            <button class="header-btn" onclick="goAdmin('settings')">
+              <span class="${state.store.isOpen ? 'dot-open' : 'dot-closed'}"></span>
+              ${state.store.isOpen ? 'Buka' : 'Tutup'}
+            </button>
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="hero-card" style="padding:18px;">
+            <div class="hero-greeting">Halo, ${escapeHtml(state.adminAccount.name)}!</div>
+            <div style="font-size:15.5px;font-weight:800;">Panel Kasir & Operasional Real-Time</div>
+            <div class="mt-8">
+              <span class="store-pill">
+                <span class="${firebaseConnected ? 'dot-open' : 'dot-closed'}"></span>
+                ${firebaseConnected ? 'Firebase Cloud Terhubung' : 'Sinkronisasi Lokal'}
+              </span>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('orders');">
+              <div class="stat-label">Total Transaksi</div>
+              <div class="stat-val">${validOrders.length}</div>
+              <div class="stat-sub">Pesanan aktif/selesai</div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('reports');">
+              <div class="stat-label">Total Omzet</div>
+              <div class="stat-val" style="font-size:17px;">${rp(totalRevenue)}</div>
+              <div class="stat-sub">Terekam real-time</div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="ui.adminOrderTab='Menunggu'; goAdmin('orders');">
+              <div class="stat-label">Perlu Diproses</div>
+              <div class="stat-val" style="color:var(--amber-500);">${activeOrdersCount}</div>
+              <div class="stat-sub" style="color:var(--gray-600);">Antrean dapur/kasir</div>
+            </div>
+            <div class="stat-card" style="cursor:pointer;" onclick="goAdmin('menus');">
+              <div class="stat-label">Menu Tersedia</div>
+              <div class="stat-val">${activeMenusCount}</div>
+              <div class="stat-sub" style="color:var(--gray-600);">dari ${state.menus.length} item</div>
+            </div>
+          </div>
+
+          <div class="section-head">
+            <h3>Pesanan Masuk Terbaru</h3>
+            <button class="section-link" onclick="goAdmin('orders')">Kelola Semua →</button>
+          </div>
+
+          ${state.orders.slice(0, 6).map(o => `
+            <div class="order-card" onclick="openAdminOrder('${o.id}')">
+              <div class="flex-between">
+                <div>
+                  <strong style="font-size:14px;">#${escapeHtml(o.id)} — ${escapeHtml(o.customerName)}</strong>
+                  <div class="text-muted" style="margin-top:2px;">
+                    ${escapeHtml(o.method)}${o.method==='Dine In'?' • '+escapeHtml(o.table):''} • ${escapeHtml(o.dateLabel)}
+                  </div>
+                </div>
+                <div style="text-align:right;">
+                  <div style="font-weight:800;color:var(--coffee-700);margin-bottom:4px;">${rp(o.total)}</div>
+                  ${statusBadge(o.status)}
+                </div>
+              </div>
+              ${o.status === 'Menunggu' ? `
+                <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
+                  <button class="btn btn-amber btn-sm" onclick="quickAdvanceOrder('${o.id}', 'Diproses', event)">✓ Terima & Proses</button>
+                </div>
+              ` : o.status === 'Diproses' ? `
+                <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
+                  <button class="btn btn-success btn-sm" onclick="quickAdvanceOrder('${o.id}', 'Selesai', event)">✓ Tandai Selesai</button>
+                </div>
+              ` : ''}
+            </div>
+          `).join('')}
+        </div>
+        ${renderAdminBottomNav('dashboard')}
       </div>
-      ${renderAdminBottomNav('dashboard')}
     `;
   }
 
-  // 3. KELOLA PESANAN
+  // 2. KELOLA PESANAN
   if (s === 'orders') {
     const tab = ui.adminOrderTab;
+    const q = ui.adminOrderSearch.toLowerCase();
     const filtered = state.orders.filter(o => {
-      if (tab === 'Semua') return true;
-      if (tab === 'Baru') return o.status === 'Menunggu';
-      return o.status === tab;
+      const matchTab = tab === 'Semua' || o.status === tab;
+      const matchQ = !q || o.id.toLowerCase().includes(q) || o.customerName.toLowerCase().includes(q);
+      return matchTab && matchQ;
     });
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
-          <h2>Kelola Pesanan</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        <div class="tabs">
-          ${['Semua', 'Baru', 'Diproses', 'Selesai', 'Dibatalkan'].map(t =>
-            `<button class="tab-pill ${tab===t?'active':''}" onclick="ui.adminOrderTab='${t}';render();">${t}</button>`
-          ).join('')}
-        </div>
-
-        ${filtered.length === 0 ? `
-          <div class="empty-state">
-            <div class="empty-ic">📦</div>
-            <div class="text-bold">Tidak ada pesanan di tab "${tab}"</div>
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Kelola Pesanan</h2>
           </div>
-        ` : filtered.map(o => `
-          <div class="order-card" onclick="openAdminOrder('${o.id}')">
-            <div class="flex-between">
-              <strong style="font-size:14.5px;color:var(--coffee-900);">#${escapeHtml(o.id)} • ${escapeHtml(o.customerName)}</strong>
-              ${statusBadge(o.status)}
-            </div>
-            <div class="text-muted" style="margin:5px 0 8px;">
-              ${escapeHtml(o.method)}${o.method==='Dine In'?' ('+escapeHtml(o.table)+')':''} • ${escapeHtml(o.payment)}
-            </div>
-            <div class="flex-between" style="padding-top:8px;border-top:1px solid var(--gray-100);">
-              <span style="font-size:12px;color:var(--gray-600);">${escapeHtml(o.dateLabel)}</span>
-              <strong style="color:var(--coffee-700);font-size:14px;">${rp(o.total)}</strong>
-            </div>
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
           </div>
-        `).join('')}
-      </div>
-      ${renderAdminBottomNav('orders')}
-    `;
-  }
+        </header>
 
-  // 4. DETAIL PESANAN ADMIN
-  if (s === 'orderDetail') {
-    const o = state.orders.find(x => x.id === ui.activeOrderId) || state.orders[0];
-    if (!o) return `<div class="app-body"><div class="empty-state">Belum ada pesanan.</div></div>`;
+        <div class="app-body">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="adminOrderSearchInput" type="text" placeholder="Cari nomor pesanan (#TRS...) atau nama pelanggan..." value="${escapeHtml(ui.adminOrderSearch)}"
+                   oninput="ui.adminOrderSearch=this.value; render();" />
+          </div>
 
-    return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goAdmin('orders')">←</button>
-          <h2>Detail Pesanan</h2>
-        </div>
-        <button class="header-action-btn" onclick="openReceipt('${o.id}')">🖨️ Struk</button>
-      </div>
+          <div class="tabs">
+            ${['Semua', 'Menunggu', 'Diproses', 'Selesai', 'Dibatalkan'].map(t =>
+              `<button class="tab-pill ${tab===t?'active':''}" onclick="ui.adminOrderTab='${t}';render();">${t}</button>`
+            ).join('')}
+          </div>
 
-      <div class="app-body">
-        <div class="card mb-12">
-          <div class="flex-between">
-            <div>
-              <div style="font-size:15.5px;font-weight:800;color:var(--coffee-900);">Pesanan #${escapeHtml(o.id)}</div>
-              <div style="font-size:13.5px;font-weight:700;color:var(--coffee-700);margin-top:2px;">${escapeHtml(o.customerName)}</div>
+          ${filtered.length === 0 ? `
+            <div class="empty-state">
+              <div class="empty-ic">📦</div>
+              <div class="text-bold">Tidak ada pesanan ditemukan</div>
             </div>
-            ${statusBadge(o.status)}
-          </div>
-          <div class="text-muted mt-8" style="line-height:1.6;">
-            📞 ${escapeHtml(o.phone)}<br/>
-            🍽️ Metode: <strong>${o.method === 'Dine In' ? 'Makan di Tempat (Dine In)' : 'Bawa Pulang (Take Away)'}</strong>
-            ${o.method === 'Dine In' ? `<br/>🪑 Meja: <strong>${escapeHtml(o.table)}</strong>` : ''}<br/>
-            💳 Pembayaran: <strong>${escapeHtml(o.payment)}</strong>
-          </div>
-        </div>
-
-        <div class="card mb-12">
-          <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Item Pesanan</h3>
-          ${o.items.map(it => `
-            <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
-              <div>
-                <div style="font-size:13.5px;font-weight:700;">${escapeHtml(it.name)}</div>
-                <div class="text-muted">${it.qty}x @ ${rp(it.price)}${it.note ? ' • ' + escapeHtml(it.note) : ''}</div>
+          ` : filtered.map(o => `
+            <div class="order-card" onclick="openAdminOrder('${o.id}')">
+              <div class="flex-between">
+                <strong style="font-size:14.5px;color:var(--coffee-900);">#${escapeHtml(o.id)} • ${escapeHtml(o.customerName)}</strong>
+                ${statusBadge(o.status)}
               </div>
-              <strong style="font-size:13.5px;">${rp(it.price * it.qty)}</strong>
+              <div class="text-muted" style="margin:5px 0 8px;">
+                ${escapeHtml(o.method)}${o.method==='Dine In'?' ('+escapeHtml(o.table)+')':''} • ${escapeHtml(o.payment)}
+              </div>
+              <div class="flex-between" style="padding-top:8px;border-top:1px solid var(--gray-100);">
+                <span style="font-size:12px;color:var(--gray-600);">${escapeHtml(o.dateLabel)}</span>
+                <strong style="color:var(--coffee-700);font-size:14px;">${rp(o.total)}</strong>
+              </div>
             </div>
           `).join('')}
-          <div class="flex-between mt-12">
-            <span class="text-bold">Total</span>
-            <span class="price-lg">${rp(o.total)}</span>
-          </div>
         </div>
+        ${renderAdminBottomNav('orders')}
+      </div>
+    `;
+  }
 
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">Update Status Pesanan</h3>
-          <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
-            ${[
-              ['Menunggu', 'Pesanan baru masuk antrean'],
-              ['Diproses', 'Sedang dimasak / diracik oleh dapur'],
-              ['Selesai', 'Pesanan selesai diantar / diambil'],
-              ['Dibatalkan', 'Batalkan pesanan ini']
-            ].map(([val, desc]) => `
-              <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid ${o.status===val?'var(--coffee-700)':'var(--gray-200)'};background:${o.status===val?'var(--coffee-100)':'#fff'};border-radius:11px;cursor:pointer;">
-                <input type="radio" name="adminStatusRadio" value="${val}" ${o.status===val?'checked':''} style="accent-color:var(--coffee-800);width:16px;height:16px;" />
-                <div>
-                  <div style="font-size:13px;font-weight:700;">${val}</div>
-                  <div style="font-size:11px;color:var(--gray-600);">${desc}</div>
-                </div>
-              </label>
-            `).join('')}
+  // 3. DETAIL PESANAN ADMIN
+  if (s === 'orderDetail') {
+    const o = state.orders.find(x => x.id === ui.activeOrderId) || state.orders[0];
+    if (!o) return `<div class="app-shell"><div class="app-body"><div class="empty-state">Belum ada pesanan.</div></div></div>`;
+
+    return `
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('orders')">←</button>
+            <h2>Detail Pesanan #${escapeHtml(o.id)}</h2>
           </div>
-          <button class="btn btn-primary" onclick="updateOrderStatus('${o.id}')">✓ Update Status</button>
+          <div class="header-actions">
+            <button class="header-btn" onclick="openReceipt('${o.id}')">🖨️ Cetak Struk</button>
+          </div>
+        </header>
+
+        <div class="app-body">
+          <div class="card mb-12">
+            <div class="flex-between">
+              <div>
+                <div style="font-size:15.5px;font-weight:800;color:var(--coffee-900);">Pesanan #${escapeHtml(o.id)}</div>
+                <div style="font-size:14px;font-weight:700;color:var(--coffee-700);margin-top:2px;">${escapeHtml(o.customerName)}</div>
+              </div>
+              ${statusBadge(o.status)}
+            </div>
+            <div class="text-muted mt-8" style="line-height:1.65;">
+              ✉️ Email: <strong>${escapeHtml(o.customerEmail || '-')}</strong><br/>
+              📞 No. HP: <strong>${escapeHtml(o.phone || '-')}</strong><br/>
+              🍽️ Metode: <strong>${o.method === 'Dine In' ? 'Makan di Tempat (Dine In)' : 'Bawa Pulang (Take Away)'}</strong>
+              ${o.method === 'Dine In' ? `<br/>🪑 Meja: <strong>${escapeHtml(o.table)}</strong>` : ''}<br/>
+              💳 Pembayaran: <strong>${escapeHtml(o.payment)}</strong>
+            </div>
+          </div>
+
+          <div class="card mb-12">
+            <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Item Pesanan</h3>
+            ${o.items.map(it => `
+              <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
+                <div>
+                  <div style="font-size:13.5px;font-weight:700;">${escapeHtml(it.name)}</div>
+                  <div class="text-muted">${it.qty}x @ ${rp(it.price)}${it.note ? ' • ' + escapeHtml(it.note) : ''}</div>
+                </div>
+                <strong style="font-size:13.5px;">${rp(it.price * it.qty)}</strong>
+              </div>
+            `).join('')}
+            <div class="flex-between mt-12">
+              <span class="text-bold">Total Pembayaran</span>
+              <span class="price-lg">${rp(o.total)}</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:14.5px;font-weight:800;margin-bottom:10px;">Update Status Pesanan</h3>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;">
+              ${[
+                ['Menunggu', 'Pesanan baru masuk antrean'],
+                ['Diproses', 'Sedang dimasak / diracik oleh dapur'],
+                ['Selesai', 'Pesanan selesai diantar / diambil'],
+                ['Dibatalkan', 'Batalkan pesanan ini']
+              ].map(([val, desc]) => `
+                <label style="display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid ${o.status===val?'var(--coffee-700)':'var(--gray-200)'};background:${o.status===val?'var(--coffee-100)':'#fff'};border-radius:11px;cursor:pointer;">
+                  <input type="radio" name="adminStatusRadio" value="${val}" ${o.status===val?'checked':''} style="accent-color:var(--coffee-800);width:16px;height:16px;" />
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">${val}</div>
+                    <div style="font-size:11px;color:var(--gray-600);">${desc}</div>
+                  </div>
+                </label>
+              `).join('')}
+            </div>
+            <button class="btn btn-primary" onclick="updateOrderStatus('${o.id}')">✓ Simpan Perubahan Status</button>
+          </div>
         </div>
       </div>
     `;
   }
 
-  // 5. KELOLA MENU ADMIN
+  // 4. KELOLA MENU ADMIN
   if (s === 'menus') {
     const q = ui.adminMenuSearch.toLowerCase();
     const list = state.menus.filter(m => m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q));
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
-          <h2>Kelola Menu</h2>
-        </div>
-        <button class="header-action-btn" style="background:var(--amber-500);" onclick="openAddMenuForm()">+ Tambah Menu</button>
-      </div>
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Kelola Menu</h2>
+          </div>
+          <div class="header-actions">
+            <button class="header-btn" style="background:var(--amber-500);border-color:var(--amber-500);" onclick="openAddMenuForm()">+ Tambah</button>
+          </div>
+        </header>
 
-      <div class="app-body">
-        <div class="search-box">
-          <span>🔍</span>
-          <input id="adminSearchInput" type="text" placeholder="Cari menu..." value="${escapeHtml(ui.adminMenuSearch)}"
-                 oninput="ui.adminMenuSearch=this.value; render();" />
-        </div>
+        <div class="app-body">
+          <div class="search-box">
+            <span>🔍</span>
+            <input id="adminSearchInput" type="text" placeholder="Cari menu..." value="${escapeHtml(ui.adminMenuSearch)}"
+                   oninput="ui.adminMenuSearch=this.value; render();" />
+          </div>
 
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          ${list.map(m => `
-            <div class="card" style="padding:11px;opacity:${m.active?1:0.65};">
-              <div class="flex-between" style="align-items:flex-start;">
-                <div class="flex-gap" style="align-items:center;">
-                  <div class="menu-row-thumb" style="width:52px;height:52px;font-size:25px;background:${m.bg};">${m.icon}</div>
-                  <div>
-                    <div class="menu-title">${escapeHtml(m.name)}</div>
-                    <div class="menu-price">${rp(m.price)} <span class="badge badge-neutral" style="margin-left:4px;">${escapeHtml(m.category)}</span></div>
+          <div style="display:flex;flex-direction:column;gap:10px;">
+            ${list.map(m => `
+              <div class="card" style="padding:12px;opacity:${m.active?1:0.65};">
+                <div class="flex-between" style="align-items:flex-start;">
+                  <div class="flex-gap" style="align-items:center;">
+                    <div class="menu-row-thumb" style="width:52px;height:52px;font-size:25px;background:${m.bg};">${m.icon}</div>
+                    <div>
+                      <div class="menu-title">${escapeHtml(m.name)}</div>
+                      <div class="menu-price">${rp(m.price)} <span class="badge badge-neutral" style="margin-left:4px;">${escapeHtml(m.category)}</span></div>
+                    </div>
                   </div>
+                  <label class="switch" title="Aktifkan/Nonaktifkan menu">
+                    <input type="checkbox" ${m.active?'checked':''} onchange="toggleMenuActive('${m.id}')" />
+                    <span class="slider"></span>
+                  </label>
                 </div>
-                <label class="switch" title="Aktifkan/Nonaktifkan menu">
-                  <input type="checkbox" ${m.active?'checked':''} onchange="toggleMenuActive('${m.id}')" />
-                  <span class="slider"></span>
-                </label>
+                <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
+                  <button class="btn btn-outline btn-sm" onclick="openEditMenuForm('${m.id}')">✏️ Edit</button>
+                  <button class="btn btn-danger btn-sm" onclick="deleteMenu('${m.id}')">🗑️ Hapus</button>
+                </div>
               </div>
-              <div class="flex-gap mt-8" style="justify-content:flex-end;padding-top:8px;border-top:1px solid var(--gray-100);">
-                <button class="btn btn-outline btn-sm" onclick="openEditMenuForm('${m.id}')">✏️ Edit</button>
-                <button class="btn btn-danger btn-sm" onclick="deleteMenu('${m.id}')">🗑️ Hapus</button>
-              </div>
-            </div>
-          `).join('')}
+            `).join('')}
+          </div>
         </div>
+        ${renderAdminBottomNav('menus')}
       </div>
-      ${renderAdminBottomNav('menus')}
     `;
   }
 
-  // 6. TAMBAH / EDIT MENU
+  // 5. TAMBAH / EDIT MENU
   if (s === 'menuForm') {
     const editing = ui.editingMenuId ? state.menus.find(x => x.id === ui.editingMenuId) : null;
     const icons = ['🍛', '🍜', '🍌', '🧋', '☕', '🍗', '🍟', '🥤', '🍰', '🥪', '🍲', '🍵'];
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goAdmin('menus')">←</button>
-          <h2>${editing ? 'Edit Menu' : 'Tambah Menu Baru'}</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        <form class="card" onsubmit="saveMenuForm(event)">
-          <div class="form-group">
-            <label class="form-label">Nama Menu</label>
-            <input id="mfName" class="form-input" placeholder="Contoh: Nasi Goreng Spesial" value="${editing ? escapeHtml(editing.name) : ''}" required />
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('menus')">←</button>
+            <h2>${editing ? 'Edit Menu' : 'Tambah Menu Baru'}</h2>
           </div>
+        </header>
 
-          <div class="option-grid" style="margin-bottom:12px;">
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">Kategori</label>
-              <select id="mfCat" class="form-select">
-                ${['Makanan', 'Minuman', 'Cemilan'].map(c =>
-                  `<option value="${c}" ${editing && editing.category===c?'selected':''}>${c}</option>`
-                ).join('')}
+        <div class="app-body">
+          <form class="card" onsubmit="saveMenuForm(event)">
+            <div class="form-group">
+              <label class="form-label">Nama Menu</label>
+              <input id="mfName" class="form-input" placeholder="Contoh: Nasi Goreng Spesial" value="${editing ? escapeHtml(editing.name) : ''}" required />
+            </div>
+
+            <div class="option-grid" style="margin-bottom:12px;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Kategori</label>
+                <select id="mfCat" class="form-select">
+                  ${['Makanan', 'Minuman', 'Cemilan'].map(c =>
+                    `<option value="${c}" ${editing && editing.category===c?'selected':''}>${c}</option>`
+                  ).join('')}
+                </select>
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label class="form-label">Harga (Rp)</label>
+                <input id="mfPrice" type="number" min="1000" step="500" class="form-input" placeholder="25000" value="${editing ? editing.price : ''}" required />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Ikon Visual Menu</label>
+              <select id="mfIcon" class="form-select">
+                ${icons.map(ic => `<option value="${ic}" ${editing && editing.icon===ic?'selected':''}>${ic} Ikon ${ic}</option>`).join('')}
               </select>
             </div>
-            <div class="form-group" style="margin-bottom:0;">
-              <label class="form-label">Harga (Rp)</label>
-              <input id="mfPrice" type="number" min="1000" step="500" class="form-input" placeholder="25000" value="${editing ? editing.price : ''}" required />
+
+            <div class="form-group">
+              <label class="form-label">Deskripsi</label>
+              <textarea id="mfDesc" class="form-textarea" placeholder="Jelaskan bahan & cita rasa menu...">${editing ? escapeHtml(editing.desc) : ''}</textarea>
             </div>
-          </div>
 
-          <div class="form-group">
-            <label class="form-label">Ikon Visual Menu</label>
-            <select id="mfIcon" class="form-select">
-              ${icons.map(ic => `<option value="${ic}" ${editing && editing.icon===ic?'selected':''}>${ic} Ikon ${ic}</option>`).join('')}
-            </select>
-          </div>
+            <div class="flex-between mb-12">
+              <span style="font-size:13px;font-weight:600;">Tampilkan di Menu Rekomendasi</span>
+              <label class="switch">
+                <input id="mfRec" type="checkbox" ${!editing || editing.recommended ? 'checked' : ''} />
+                <span class="slider"></span>
+              </label>
+            </div>
 
-          <div class="form-group">
-            <label class="form-label">Deskripsi</label>
-            <textarea id="mfDesc" class="form-textarea" placeholder="Jelaskan bahan & cita rasa menu...">${editing ? escapeHtml(editing.desc) : ''}</textarea>
-          </div>
+            <div class="flex-between mb-12">
+              <span style="font-size:13px;font-weight:600;">Status Menu Aktif (Tersedia)</span>
+              <label class="switch">
+                <input id="mfActive" type="checkbox" ${!editing || editing.active ? 'checked' : ''} />
+                <span class="slider"></span>
+              </label>
+            </div>
 
-          <div class="flex-between mb-12">
-            <span style="font-size:13px;font-weight:600;">Tampilkan di Menu Rekomendasi</span>
-            <label class="switch">
-              <input id="mfRec" type="checkbox" ${!editing || editing.recommended ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <div class="flex-between mb-12">
-            <span style="font-size:13px;font-weight:600;">Status Menu Aktif (Tersedia)</span>
-            <label class="switch">
-              <input id="mfActive" type="checkbox" ${!editing || editing.active ? 'checked' : ''} />
-              <span class="slider"></span>
-            </label>
-          </div>
-
-          <button type="submit" class="btn btn-primary mt-8">💾 Simpan Menu</button>
-        </form>
+            <button type="submit" class="btn btn-primary mt-8">💾 Simpan Menu</button>
+          </form>
+        </div>
       </div>
     `;
   }
 
-  // 7. LAPORAN PENJUALAN
+  // 6. LAPORAN PENJUALAN
   if (s === 'reports') {
     const p = ui.reportPeriod;
-    const liveRev = state.orders.filter(o => o.status !== 'Dibatalkan').reduce((sum, o) => sum + o.total, 0);
+    const validOrders = state.orders.filter(o => o.status !== 'Dibatalkan');
+    const liveRev = validOrders.reduce((sum, o) => sum + o.total, 0);
     const liveExtra = Math.max(0, liveRev - 93000);
 
     const presets = {
       hari: {
-        total: 850000 + liveExtra,
-        trx: 24 + Math.max(0, state.orders.length - 4),
+        total: liveRev,
+        trx: validOrders.length,
         bars: [
           ['09:00', 110], ['11:00', 165], ['13:00', 220],
-          ['15:00', 140], ['17:00', 190], ['19:00', 245 + Math.round(liveExtra/1000)]
+          ['15:00', 140], ['17:00', 190], ['20:00', Math.max(93, Math.round(liveRev/1000))]
         ]
       },
       minggu: {
         total: 2480000 + liveExtra,
-        trx: 78 + Math.max(0, state.orders.length - 4),
+        trx: 78 + Math.max(0, validOrders.length - 3),
         bars: [
           ['Sen', 290], ['Sel', 320], ['Rab', 275], ['Kam', 360],
           ['Jum', 440], ['Sab', 510], ['Min', 485 + Math.round(liveExtra/1000)]
@@ -3138,7 +3098,7 @@ function renderAdminApp() {
       },
       bulan: {
         total: 4250000 + liveExtra,
-        trx: 146 + Math.max(0, state.orders.length - 4),
+        trx: 146 + Math.max(0, validOrders.length - 3),
         bars: [
           ['Mg 1', 920], ['Mg 2', 1080], ['Mg 3', 1010], ['Mg 4', 1240 + Math.round(liveExtra/1000)]
         ]
@@ -3147,10 +3107,9 @@ function renderAdminApp() {
     const cur = presets[p];
     const maxVal = Math.max(...cur.bars.map(b => b[1]), 1);
 
-    // Count top menus dynamically
     const soldMap = {};
     state.menus.forEach(m => soldMap[m.id] = { name: m.name, icon: m.icon, qty: m.soldBase || 0, rev: (m.soldBase || 0) * m.price });
-    state.orders.filter(o => o.status !== 'Dibatalkan').forEach(o => {
+    validOrders.forEach(o => {
       o.items.forEach(it => {
         if (!soldMap[it.menuId]) soldMap[it.menuId] = { name: it.name, icon: '🍽️', qty: 0, rev: 0 };
         soldMap[it.menuId].qty += it.qty;
@@ -3160,205 +3119,240 @@ function renderAdminApp() {
     const topMenus = Object.values(soldMap).sort((a, b) => b.qty - a.qty).slice(0, 4);
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
-          <h2>Laporan Penjualan</h2>
-        </div>
-        <button class="header-action-btn" onclick="exportReportCSV()">⬇ CSV</button>
-      </div>
-
-      <div class="app-body">
-        <div class="tabs">
-          <button class="tab-pill ${p==='hari'?'active':''}" onclick="ui.reportPeriod='hari';render();">Hari Ini</button>
-          <button class="tab-pill ${p==='minggu'?'active':''}" onclick="ui.reportPeriod='minggu';render();">Minggu Ini</button>
-          <button class="tab-pill ${p==='bulan'?'active':''}" onclick="ui.reportPeriod='bulan';render();">Bulan Ini</button>
-        </div>
-
-        <div class="hero-card" style="padding:16px;">
-          <div class="hero-greeting">Total Pendapatan (${p === 'hari' ? 'Hari Ini' : p === 'minggu' ? 'Minggu Ini' : 'Bulan Ini'})</div>
-          <div style="font-size:26px;font-weight:800;margin:4px 0;">${rp(cur.total)}</div>
-          <div class="store-pill">🧾 ${cur.trx} Total Transaksi Berhasil</div>
-        </div>
-
-        <div class="card mb-12">
-          <div class="flex-between">
-            <h3 style="font-size:14px;font-weight:800;">Grafik Penjualan (ribuan Rp)</h3>
-            <span class="text-muted" style="font-size:11px;">Real-time</span>
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Laporan Penjualan</h2>
           </div>
-          <div class="chart-box">
-            ${cur.bars.map(([lbl, val]) => {
-              const pct = Math.max(10, Math.round((val / maxVal) * 100));
-              return `
-                <div class="chart-col">
-                  <span class="chart-val">${val}k</span>
-                  <div class="chart-bar-wrap">
-                    <div class="chart-bar" style="height:${pct}%;" title="${lbl}: Rp${val}.000"></div>
-                  </div>
-                  <span class="chart-lbl">${lbl}</span>
-                </div>
-              `;
-            }).join('')}
+          <div class="header-actions">
+            <button class="header-btn" onclick="exportReportCSV()">⬇ Export CSV</button>
           </div>
-        </div>
+        </header>
 
-        <div class="card">
-          <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">🏆 Menu Terlaris</h3>
-          ${topMenus.map((m, i) => `
-            <div class="flex-between" style="padding:8px 0;border-bottom:${i<topMenus.length-1?'1px solid var(--gray-100)':'none'};">
-              <div class="flex-gap">
-                <span style="width:24px;height:24px;border-radius:7px;background:var(--coffee-100);color:var(--coffee-800);display:grid;place-items:center;font-size:12px;font-weight:800;">${i+1}</span>
-                <span style="font-size:18px;">${m.icon}</span>
-                <div>
-                  <div style="font-size:13px;font-weight:700;">${escapeHtml(m.name)}</div>
-                  <div class="text-muted" style="font-size:11px;">${m.qty} porsi terjual</div>
-                </div>
-              </div>
-              <strong style="font-size:12.5px;color:var(--coffee-700);">${rp(m.rev)}</strong>
+        <div class="app-body">
+          <div class="tabs">
+            <button class="tab-pill ${p==='hari'?'active':''}" onclick="ui.reportPeriod='hari';render();">Hari Ini (Live)</button>
+            <button class="tab-pill ${p==='minggu'?'active':''}" onclick="ui.reportPeriod='minggu';render();">Minggu Ini</button>
+            <button class="tab-pill ${p==='bulan'?'active':''}" onclick="ui.reportPeriod='bulan';render();">Bulan Ini</button>
+          </div>
+
+          <div class="hero-card" style="padding:18px;">
+            <div class="hero-greeting">Total Pendapatan (${p === 'hari' ? 'Hari Ini' : p === 'minggu' ? 'Minggu Ini' : 'Bulan Ini'})</div>
+            <div style="font-size:26px;font-weight:800;margin:4px 0;">${rp(cur.total)}</div>
+            <div class="store-pill">🧾 ${cur.trx} Total Transaksi Berhasil</div>
+          </div>
+
+          <div class="card mb-12">
+            <div class="flex-between">
+              <h3 style="font-size:14px;font-weight:800;">Grafik Penjualan (ribuan Rp)</h3>
+              <span class="text-muted" style="font-size:11px;">Real-time</span>
             </div>
-          `).join('')}
+            <div class="chart-box">
+              ${cur.bars.map(([lbl, val]) => {
+                const pct = Math.max(10, Math.round((val / maxVal) * 100));
+                return `
+                  <div class="chart-col">
+                    <span class="chart-val">${val}k</span>
+                    <div class="chart-bar-wrap">
+                      <div class="chart-bar" style="height:${pct}%;" title="${lbl}: Rp${val}.000"></div>
+                    </div>
+                    <span class="chart-lbl">${lbl}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="font-size:14px;font-weight:800;margin-bottom:10px;">🏆 Menu Terlaris</h3>
+            ${topMenus.map((m, i) => `
+              <div class="flex-between" style="padding:8px 0;border-bottom:${i<topMenus.length-1?'1px solid var(--gray-100)':'none'};">
+                <div class="flex-gap">
+                  <span style="width:24px;height:24px;border-radius:7px;background:var(--coffee-100);color:var(--coffee-800);display:grid;place-items:center;font-size:12px;font-weight:800;">${i+1}</span>
+                  <span style="font-size:18px;">${m.icon}</span>
+                  <div>
+                    <div style="font-size:13px;font-weight:700;">${escapeHtml(m.name)}</div>
+                    <div class="text-muted" style="font-size:11px;">${m.qty} porsi terjual</div>
+                  </div>
+                </div>
+                <strong style="font-size:12.5px;color:var(--coffee-700);">${rp(m.rev)}</strong>
+              </div>
+            `).join('')}
+          </div>
         </div>
+        ${renderAdminBottomNav('reports')}
       </div>
-      ${renderAdminBottomNav('reports')}
     `;
   }
 
-  // 8. PENGATURAN TOKO
+  // 7. PENGATURAN TOKO & ADMIN
   if (s === 'settings') {
     const open = ui.openSetting;
     const toggleAcc = (key) => { ui.openSetting = (ui.openSetting === key ? null : key); render(); };
     window._toggleAcc = toggleAcc;
 
     return `
-      ${renderStatusBar(false)}
-      <div class="app-header">
-        <div class="app-header-left">
-          <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
-          <h2>Pengaturan Toko</h2>
-        </div>
-      </div>
-
-      <div class="app-body">
-        <div class="card mb-12">
-          <div class="flex-between">
-            <div>
-              <div style="font-size:14px;font-weight:800;">Status Toko: <span style="color:${state.store.isOpen?'var(--green-600)':'var(--red-600)'};">${state.store.isOpen ? 'Buka' : 'Tutup'}</span></div>
-              <div class="text-muted" style="font-size:12px;">Jika ditutup, pelanggan tidak bisa membuat pesanan baru.</div>
-            </div>
-            <label class="switch">
-              <input type="checkbox" ${state.store.isOpen?'checked':''} onchange="toggleStoreOpen()" />
-              <span class="slider"></span>
-            </label>
+      <div class="app-shell">
+        <header class="app-header">
+          <div class="app-header-left">
+            <button class="back-btn" onclick="goAdmin('dashboard')">←</button>
+            <h2>Pengaturan Toko</h2>
           </div>
-        </div>
+          <div class="header-actions">
+            <button class="header-btn logout-btn" onclick="logoutAccount()">Keluar</button>
+          </div>
+        </header>
 
-        <!-- Info Rumah Kopi -->
-        <div class="setting-item">
-          <button class="setting-head" onclick="_toggleAcc('info')">
-            <span class="setting-head-left"><span>🏪</span> Info Rumah Kopi</span>
-            <span>${open==='info'?'▾':'▸'}</span>
-          </button>
-          ${open==='info' ? `
-            <form class="setting-panel" onsubmit="saveStoreInfo(event)">
-              <div class="form-group">
-                <label class="form-label">Nama Toko</label>
-                <input id="setStoreName" class="form-input" value="${escapeHtml(state.store.name)}" />
+        <div class="app-body">
+          <div class="card mb-12">
+            <div class="flex-between">
+              <div>
+                <div style="font-size:14.5px;font-weight:800;">Status Operasional: <span style="color:${state.store.isOpen?'var(--green-600)':'var(--red-600)'};">${state.store.isOpen ? 'BUKA' : 'TUTUP'}</span></div>
+                <div class="text-muted" style="font-size:12px;">Jika ditutup, pelanggan tidak dapat membuat pesanan baru.</div>
               </div>
-              <div class="form-group">
-                <label class="form-label">Alamat</label>
-                <input id="setStoreAddr" class="form-input" value="${escapeHtml(state.store.address)}" />
-              </div>
-              <div class="option-grid">
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label">Jam Operasional</label>
-                  <input id="setStoreHours" class="form-input" value="${escapeHtml(state.store.hours)}" />
-                </div>
-                <div class="form-group" style="margin-bottom:0;">
-                  <label class="form-label">No. WhatsApp</label>
-                  <input id="setStorePhone" class="form-input" value="${escapeHtml(state.store.phone)}" />
-                </div>
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm mt-8" style="width:100%;">Simpan Info Toko</button>
-            </form>
-          ` : ''}
-        </div>
+              <label class="switch">
+                <input type="checkbox" ${state.store.isOpen?'checked':''} onchange="toggleStoreOpen()" />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
 
-        <!-- Kelola Meja Dine In -->
-        <div class="setting-item">
-          <button class="setting-head" onclick="_toggleAcc('tables')">
-            <span class="setting-head-left"><span>🪑</span> Kelola Meja Dine In (${state.store.tables.filter(t=>t.active).length} Aktif)</span>
-            <span>${open==='tables'?'▾':'▸'}</span>
-          </button>
-          ${open==='tables' ? `
-            <div class="setting-panel">
-              <div class="flex-gap mb-12">
-                <input id="newTableName" class="form-input" placeholder="Tambah meja baru (mis. Meja 07)" />
-                <button type="button" class="btn btn-primary btn-sm" onclick="addTable()">+ Tambah</button>
-              </div>
-              ${state.store.tables.map((t, idx) => `
-                <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
-                  <span style="font-size:13px;font-weight:600;opacity:${t.active?1:0.5};">${escapeHtml(t.name)}</span>
-                  <div class="flex-gap">
-                    <label class="switch">
-                      <input type="checkbox" ${t.active?'checked':''} onchange="toggleTable(${idx})" />
-                      <span class="slider"></span>
-                    </label>
-                    <button class="btn btn-danger btn-sm" onclick="removeTable(${idx})" title="Hapus">✕</button>
+          <!-- Info Rumah Kopi -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('info')">
+              <span class="setting-head-left"><span>🏪</span> Info Rumah Kopi</span>
+              <span>${open==='info'?'▾':'▸'}</span>
+            </button>
+            ${open==='info' ? `
+              <form class="setting-panel" onsubmit="saveStoreInfo(event)">
+                <div class="form-group">
+                  <label class="form-label">Nama Toko</label>
+                  <input id="setStoreName" class="form-input" value="${escapeHtml(state.store.name)}" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Alamat</label>
+                  <input id="setStoreAddr" class="form-input" value="${escapeHtml(state.store.address)}" />
+                </div>
+                <div class="option-grid">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Jam Operasional</label>
+                    <input id="setStoreHours" class="form-input" value="${escapeHtml(state.store.hours)}" />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">No. WhatsApp</label>
+                    <input id="setStorePhone" class="form-input" value="${escapeHtml(state.store.phone)}" />
                   </div>
                 </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-8" style="width:100%;">Simpan Info Toko</button>
+              </form>
+            ` : ''}
+          </div>
 
-        <!-- Metode Pembayaran -->
-        <div class="setting-item">
-          <button class="setting-head" onclick="_toggleAcc('payments')">
-            <span class="setting-head-left"><span>💳</span> Metode Pembayaran</span>
-            <span>${open==='payments'?'▾':'▸'}</span>
-          </button>
-          ${open==='payments' ? `
-            <div class="setting-panel">
-              ${state.store.payments.map((p, idx) => `
-                <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
-                  <span style="font-size:13px;font-weight:600;">${escapeHtml(p.name)}</span>
-                  <label class="switch">
-                    <input type="checkbox" ${p.enabled?'checked':''} onchange="togglePayment(${idx})" />
-                    <span class="slider"></span>
-                  </label>
+          <!-- Kelola Meja Dine In -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('tables')">
+              <span class="setting-head-left"><span>🪑</span> Kelola Meja Dine In (${state.store.tables.filter(t=>t.active).length} Aktif)</span>
+              <span>${open==='tables'?'▾':'▸'}</span>
+            </button>
+            ${open==='tables' ? `
+              <div class="setting-panel">
+                <div class="flex-gap mb-12">
+                  <input id="newTableName" class="form-input" placeholder="Tambah meja baru (mis. Meja 07)" />
+                  <button type="button" class="btn btn-primary btn-sm" onclick="addTable()">+ Tambah</button>
                 </div>
-              `).join('')}
-            </div>
-          ` : ''}
-        </div>
+                ${state.store.tables.map((t, idx) => `
+                  <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
+                    <span style="font-size:13px;font-weight:600;opacity:${t.active?1:0.5};">${escapeHtml(t.name)}</span>
+                    <div class="flex-gap">
+                      <label class="switch">
+                        <input type="checkbox" ${t.active?'checked':''} onchange="toggleTable(${idx})" />
+                        <span class="slider"></span>
+                      </label>
+                      <button class="btn btn-danger btn-sm" onclick="removeTable(${idx})" title="Hapus">✕</button>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
 
-        <!-- Akun Admin -->
-        <div class="setting-item">
-          <button class="setting-head" onclick="_toggleAcc('account')">
-            <span class="setting-head-left"><span>👤</span> Akun Admin</span>
-            <span>${open==='account'?'▾':'▸'}</span>
+          <!-- Metode Pembayaran -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('payments')">
+              <span class="setting-head-left"><span>💳</span> Metode Pembayaran</span>
+              <span>${open==='payments'?'▾':'▸'}</span>
+            </button>
+            ${open==='payments' ? `
+              <div class="setting-panel">
+                ${state.store.payments.map((p, idx) => `
+                  <div class="flex-between" style="padding:7px 0;border-bottom:1px solid var(--gray-100);">
+                    <span style="font-size:13px;font-weight:600;">${escapeHtml(p.name)}</span>
+                    <label class="switch">
+                      <input type="checkbox" ${p.enabled?'checked':''} onchange="togglePayment(${idx})" />
+                      <span class="slider"></span>
+                    </label>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          <!-- Akun & Keamanan Admin -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('account')">
+              <span class="setting-head-left"><span>🔐</span> Akun & Password Admin</span>
+              <span>${open==='account'?'▾':'▸'}</span>
+            </button>
+            ${open==='account' ? `
+              <form class="setting-panel" onsubmit="saveAdminAccount(event)">
+                <div class="form-group">
+                  <label class="form-label">Nama Tampilan Admin</label>
+                  <input id="setAdmName" class="form-input" value="${escapeHtml(state.adminAccount.name)}" required />
+                </div>
+                <div class="option-grid">
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Username Login</label>
+                    <input id="setAdmUsername" class="form-input" value="${escapeHtml(state.adminAccount.username)}" required />
+                  </div>
+                  <div class="form-group" style="margin-bottom:0;">
+                    <label class="form-label">Password Login</label>
+                    <input id="setAdmPassword" class="form-input" value="${escapeHtml(state.adminAccount.password)}" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm mt-8" style="width:100%;">Simpan Akun Admin</button>
+              </form>
+            ` : ''}
+          </div>
+
+          <!-- Cloud Sync Firebase -->
+          <div class="setting-item">
+            <button class="setting-head" onclick="_toggleAcc('cloud')">
+              <span class="setting-head-left"><span>☁️</span> Database Cloud (Firebase RTDB)</span>
+              <span>${open==='cloud'?'▾':'▸'}</span>
+            </button>
+            ${open==='cloud' ? `
+              <div class="setting-panel">
+                <form onsubmit="updateFirebaseUrlFromSettings(event)">
+                  <div class="form-group">
+                    <label class="form-label">URL Firebase Realtime Database</label>
+                    <input id="setFbUrl" class="form-input" value="${escapeHtml(firebaseUrl)}" required />
+                  </div>
+                  <div class="flex-gap">
+                    <button type="submit" class="btn btn-primary btn-sm">Simpan & Sinkronkan</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="resetAllDataToDefault()">↺ Reset Data Awal</button>
+                  </div>
+                </form>
+              </div>
+            ` : ''}
+          </div>
+
+          <button class="btn btn-danger mt-12" onclick="logoutAccount()">
+            🚪 Keluar dari Sesi Admin
           </button>
-          ${open==='account' ? `
-            <form class="setting-panel" onsubmit="saveAdminAccount(event)">
-              <div class="form-group">
-                <label class="form-label">Nama Admin</label>
-                <input id="setAdmName" class="form-input" value="${escapeHtml(state.adminAccount.name)}" />
-              </div>
-              <div class="form-group">
-                <label class="form-label">Email Admin</label>
-                <input id="setAdmEmail" type="email" class="form-input" value="${escapeHtml(state.adminAccount.email)}" />
-              </div>
-              <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">Simpan Akun Admin</button>
-            </form>
-          ` : ''}
         </div>
-
-        <button class="btn btn-danger mt-12" onclick="showToast('Admin keluar dari sesi'); goAdmin('login')">
-          🚪 Keluar dari Akun Admin
-        </button>
+        ${renderAdminBottomNav('settings')}
       </div>
-      ${renderAdminBottomNav('settings')}
     `;
   }
 }
@@ -3370,11 +3364,16 @@ function render() {
   const selStart = active && typeof active.selectionStart === 'number' ? active.selectionStart : null;
   const selEnd = active && typeof active.selectionEnd === 'number' ? active.selectionEnd : null;
 
-  renderQuickNav();
   const root = document.getElementById('appRoot');
-  root.innerHTML = ui.role === 'customer' ? renderCustomerApp() : renderAdminApp();
+  if (!session) {
+    root.innerHTML = renderLoginGateway();
+  } else if (session.role === 'customer') {
+    root.innerHTML = renderCustomerApp();
+  } else {
+    root.innerHTML = renderAdminApp();
+  }
 
-  if (activeId && (activeId === 'custSearchInput' || activeId === 'adminSearchInput' || activeId === 'detailNoteInput')) {
+  if (activeId && ['custSearchInput', 'adminSearchInput', 'adminOrderSearchInput', 'detailNoteInput'].includes(activeId)) {
     const restored = document.getElementById(activeId);
     if (restored) {
       restored.focus();
@@ -3385,8 +3384,8 @@ function render() {
   }
 }
 
-// Initialize
-initFirebaseFromUrlOrStorage();
+// Initialize Firebase & App
+initFirebase();
 render();
 </script>
 </body>
